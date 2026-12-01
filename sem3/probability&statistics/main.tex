@@ -1298,14 +1298,14 @@ Expanding the sum of squared deviations from the mean:
 If $(x_i)_{1 \le i \le n}$ are positive real numbers ($x_i > 0$), let $\tilde{x}_n = \left(\prod_{i=1}^n x_i\right)^{1/n}$ denote their geometric mean and $\bar{x}_n = \frac{1}{n}\sum_{i=1}^n x_i$ denote their arithmetic mean. Prove that $\tilde{x}_n \le \bar{x}_n$ for any $n \in \mathbb{N}^*$.
 \end{problem}
 
-\begin{proof}[Proof] %[cite: 244]
-Let $X$ be a discrete random variable with uniform distribution on $\{x_i\}_{1 \le i \le n}$. Then $\mathbb{E}[X] = \frac{1}{n}\sum_{i=1}^n x_i$ since $\mathbb{P}(X = x_i) = 1/n$ for $1 \le i \le n$. %[cite: 244]
-The function $\varphi: x \in (0, \infty) \mapsto -\log(x)$ is convex, since $\varphi''(x) = \frac{d^2}{dx^2}(-\log(x)) = \frac{1}{x^2} > 0$ for all $x \in (0, \infty)$. %[cite: 244]
-Applying Jensen's Inequality yields $-\log(\mathbb{E}[X]) \le \mathbb{E}[-\log(X)]$, which is equivalent to $\mathbb{E}[\log(X)] \le \log(\mathbb{E}[X])$. %[cite: 244]
-Expanding both expectations gives: %[cite: 244]
-\[ \frac{1}{n}\sum_{i=1}^n \log(x_i) \le \log\left(\frac{1}{n}\sum_{i=1}^n x_i\right) \] %[cite: 244]
-Exponentiating both sides (since $x \mapsto e^x$ is strictly increasing), we obtain: %[cite: 244]
-\[ \exp\left(\frac{1}{n}\sum_{i=1}^n \log(x_i)\right) \le \frac{1}{n}\sum_{i=1}^n x_i \implies \left(\prod_{i=1}^n x_i\right)^{1/n} \le \frac{1}{n}\sum_{i=1}^n x_i. \] %[cite: 244]
+\begin{proof}[Proof] 
+Let $X$ be a discrete random variable with uniform distribution on $\{x_i\}_{1 \le i \le n}$. Then $\mathbb{E}[X] = \frac{1}{n}\sum_{i=1}^n x_i$ since $\mathbb{P}(X = x_i) = 1/n$ for $1 \le i \le n$. 
+The function $\varphi: x \in (0, \infty) \mapsto -\log(x)$ is convex, since $\varphi''(x) = \frac{d^2}{dx^2}(-\log(x)) = \frac{1}{x^2} > 0$ for all $x \in (0, \infty)$. 
+Applying Jensen's Inequality yields $-\log(\mathbb{E}[X]) \le \mathbb{E}[-\log(X)]$, which is equivalent to $\mathbb{E}[\log(X)] \le \log(\mathbb{E}[X])$. 
+Expanding both expectations gives: 
+\[ \frac{1}{n}\sum_{i=1}^n \log(x_i) \le \log\left(\frac{1}{n}\sum_{i=1}^n x_i\right) \] 
+Exponentiating both sides (since $x \mapsto e^x$ is strictly increasing), we obtain: 
+\[ \exp\left(\frac{1}{n}\sum_{i=1}^n \log(x_i)\right) \le \frac{1}{n}\sum_{i=1}^n x_i \implies \left(\prod_{i=1}^n x_i\right)^{1/n} \le \frac{1}{n}\sum_{i=1}^n x_i. \] 
 \end{proof}
 
 
@@ -1313,13 +1313,13 @@ Exponentiating both sides (since $x \mapsto e^x$ is strictly increasing), we obt
 %  TWO-DIMENSIONAL DESCRIPTIVE STATISTICS
 % ============================================================
 
-\subsection{Two-Dimensional Descriptive Statistics} %[cite: 245]
+\subsection{Two-Dimensional Descriptive Statistics} 
 
-\begin{definition}{Contingency Table}{}[cite: 246]
-Let $X$ and $Y$ be two variables observed on $n$ individuals as $(X_1, Y_1), \dots, (X_n, Y_n)$, where $X_i$ is grouped into classes $(C_j^X)_{1 \le j \le k_X}$ and $Y_i$ into classes $(C_{j'}^Y)_{1 \le j' \le k_Y}$. %[cite: 246]
-The \textbf{joint frequencies} are defined for $1 \le j \le k_X$ and $1 \le j' \le k_Y$ by: %[cite: 246]
-\[ n_{j,j'} = \text{Card}\{i \in \{1, \dots, n\} : X_i \in C_j^X \text{ and } Y_i \in C_{j'}^Y\} \] %[cite: 246]
-The \textbf{contingency table} organizes these joint frequencies as follows: %[cite: 246]
+\begin{definition}{Contingency Table}{}
+Let $X$ and $Y$ be two variables observed on $n$ individuals as $(X_1, Y_1), \dots, (X_n, Y_n)$, where $X_i$ is grouped into classes $(C_j^X)_{1 \le j \le k_X}$ and $Y_i$ into classes $(C_{j'}^Y)_{1 \le j' \le k_Y}$. 
+The \textbf{joint frequencies} are defined for $1 \le j \le k_X$ and $1 \le j' \le k_Y$ by: 
+\[ n_{j,j'} = \text{Card}\{i \in \{1, \dots, n\} : X_i \in C_j^X \text{ and } Y_i \in C_{j'}^Y\} \] 
+The \textbf{contingency table} organizes these joint frequencies as follows: 
 \begin{center}
 \begin{tabular}{c|cccc}
 \toprule
@@ -1331,90 +1331,90 @@ $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$ & $\vdots$ \\
 $C_{k_Y}^Y$ & $n_{1, k_Y}$ & $n_{2, k_Y}$ & $\cdots$ & $n_{k_X, k_Y}$ \\
 \bottomrule
 \end{tabular}
-\end{center} %[cite: 246]
+\end{center} 
 \end{definition}
 
-\begin{definition}{Cloud of Points, Empirical Covariance, and Correlation}{}[cite: 247, 248]
-Let $X$ and $Y$ be two quantitative variables observed as $(X_1, Y_1), \dots, (X_n, Y_n)$. %[cite: 247, 248]
+\begin{definition}{Cloud of Points, Empirical Covariance, and Correlation}{}
+Let $X$ and $Y$ be two quantitative variables observed as $(X_1, Y_1), \dots, (X_n, Y_n)$.
 \begin{itemize}
-    \item \textbf{Cloud of points (scatter plot):} The set of pairs $((X_i, Y_i))_{1 \le i \le n} \subset \mathbb{R}^2$. %[cite: 247]
-    \item \textbf{Empirical covariance:} $\bar{\sigma}_{XY} = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)(Y_i - \bar{Y}_n)$. Note that $\bar{\sigma}_{XX} = \bar{\sigma}_X^2$. %[cite: 248]
-    \item \textbf{Empirical correlation:} Assuming $\bar{\sigma}_X > 0$ and $\bar{\sigma}_Y > 0$, $\bar{\rho}_{XY} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X \bar{\sigma}_Y}$. %[cite: 248]
+    \item \textbf{Cloud of points (scatter plot):} The set of pairs $((X_i, Y_i))_{1 \le i \le n} \subset \mathbb{R}^2$. 
+    \item \textbf{Empirical covariance:} $\bar{\sigma}_{XY} = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)(Y_i - \bar{Y}_n)$. Note that $\bar{\sigma}_{XX} = \bar{\sigma}_X^2$. 
+    \item \textbf{Empirical correlation:} Assuming $\bar{\sigma}_X > 0$ and $\bar{\sigma}_Y > 0$, $\bar{\rho}_{XY} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X \bar{\sigma}_Y}$. 
 \end{itemize}
 \end{definition}
 
-\begin{remark}{Correlation vs. Causation}{} %[cite: 248]
-A strong empirical correlation between two variables does not imply a causal relationship between them (e.g., spurious correlations). %[cite: 248]
+\begin{remark}{Correlation vs. Causation}{} 
+A strong empirical correlation between two variables does not imply a causal relationship between them (e.g., spurious correlations). 
 \end{remark}
 
-\begin{proposition}{Bounded Empirical Correlation}{}[cite: 249]
-For any dataset $((X_1, Y_1), \dots, (X_n, Y_n))$ with non-zero empirical variances, we have $|\bar{\rho}_{XY}| \le 1$. %[cite: 249]
-Moreover, if $(X_i - \bar{X}_n)$ and $(Y_i - \bar{Y}_n)$ are not identically zero: %[cite: 249]
+\begin{proposition}{Bounded Empirical Correlation}{}
+For any dataset $((X_1, Y_1), \dots, (X_n, Y_n))$ with non-zero empirical variances, we have $|\bar{\rho}_{XY}| \le 1$. 
+Moreover, if $(X_i - \bar{X}_n)$ and $(Y_i - \bar{Y}_n)$ are not identically zero: 
 \begin{itemize}
-    \item $\bar{\rho}_{XY} = 1 \iff \exists \alpha > 0$ such that $X_i - \bar{X}_n = \alpha (Y_i - \bar{Y}_n)$ for all $1 \le i \le n$. %[cite: 249]
-    \item $\bar{\rho}_{XY} = -1 \iff \exists \alpha < 0$ such that $X_i - \bar{X}_n = \alpha (Y_i - \bar{Y}_n)$ for all $1 \le i \le n$. %[cite: 249]
+    \item $\bar{\rho}_{XY} = 1 \iff \exists \alpha > 0$ such that $X_i - \bar{X}_n = \alpha (Y_i - \bar{Y}_n)$ for all $1 \le i \le n$. 
+    \item $\bar{\rho}_{XY} = -1 \iff \exists \alpha < 0$ such that $X_i - \bar{X}_n = \alpha (Y_i - \bar{Y}_n)$ for all $1 \le i \le n$. 
 \end{itemize}
 \end{proposition}
 
-\begin{proof}[Proof] %[cite: 249]
-Denote the centered variables by $X_i' = X_i - \bar{X}_n$ and $Y_i' = Y_i - \bar{Y}_n$. Then $\bar{\sigma}_{XY} = \frac{1}{n}\sum_{i=1}^n X_i' Y_i'$. %[cite: 249]
-Consider the inner product on $\mathbb{R}^n$ defined by $\langle u, v \rangle = \frac{1}{n}\sum_{i=1}^n u_i v_i$, with induced norm $\|u\| = \sqrt{\frac{1}{n}\sum_{i=1}^n u_i^2}$. %[cite: 249]
-Applying the Cauchy-Schwarz Inequality $|\langle u, v \rangle| \le \|u\|\|v\|$ with $u = (X_1', \dots, X_n')$ and $v = (Y_1', \dots, Y_n')$ gives: %[cite: 249]
-\[ |\bar{\sigma}_{XY}| \le \sqrt{\frac{1}{n}\sum_{i=1}^n (X_i')^2}\sqrt{\frac{1}{n}\sum_{i=1}^n (Y_i')^2} = \bar{\sigma}_X \bar{\sigma}_Y \] %[cite: 249]
-Dividing by $\bar{\sigma}_X \bar{\sigma}_Y > 0$ yields $|\bar{\rho}_{XY}| \le 1$. The equality cases follow directly from the equality condition of the Cauchy-Schwarz Inequality (collinearity of $u$ and $v$). %[cite: 249]
+\begin{proof}[Proof] 
+Denote the centered variables by $X_i' = X_i - \bar{X}_n$ and $Y_i' = Y_i - \bar{Y}_n$. Then $\bar{\sigma}_{XY} = \frac{1}{n}\sum_{i=1}^n X_i' Y_i'$. 
+Consider the inner product on $\mathbb{R}^n$ defined by $\langle u, v \rangle = \frac{1}{n}\sum_{i=1}^n u_i v_i$, with induced norm $\|u\| = \sqrt{\frac{1}{n}\sum_{i=1}^n u_i^2}$. 
+Applying the Cauchy-Schwarz Inequality $|\langle u, v \rangle| \le \|u\|\|v\|$ with $u = (X_1', \dots, X_n')$ and $v = (Y_1', \dots, Y_n')$ gives: 
+\[ |\bar{\sigma}_{XY}| \le \sqrt{\frac{1}{n}\sum_{i=1}^n (X_i')^2}\sqrt{\frac{1}{n}\sum_{i=1}^n (Y_i')^2} = \bar{\sigma}_X \bar{\sigma}_Y \] 
+Dividing by $\bar{\sigma}_X \bar{\sigma}_Y > 0$ yields $|\bar{\rho}_{XY}| \le 1$. The equality cases follow directly from the equality condition of the Cauchy-Schwarz Inequality (collinearity of $u$ and $v$). 
 \end{proof}
 
-\begin{definition}{Simple Linear Regression by Least Squares Estimation (LSE)}{}[cite: 252]
-Given observations $(X_i, Y_i)_{1 \le i \le n}$, the least square distance to a line $y = ax + b$ is defined by: %[cite: 252]
-\[ \Delta(a,b) = \sum_{i=1}^n (Y_i - (aX_i + b))^2 \] %[cite: 252]
-The \textbf{Least Square Estimators (LSE)} $(\hat{a}, \hat{b})$ are the minimizers: %[cite: 252]
-\[ (\hat{a}, \hat{b}) = \argmin_{a,b \in \mathbb{R}} \Delta(a,b) \] %[cite: 252]
+\begin{definition}{Simple Linear Regression by Least Squares Estimation (LSE)}{}
+Given observations $(X_i, Y_i)_{1 \le i \le n}$, the least square distance to a line $y = ax + b$ is defined by: 
+\[ \Delta(a,b) = \sum_{i=1}^n (Y_i - (aX_i + b))^2 \] 
+The \textbf{Least Square Estimators (LSE)} $(\hat{a}, \hat{b})$ are the minimizers: 
+\[ (\hat{a}, \hat{b}) = \argmin_{a,b \in \mathbb{R}} \Delta(a,b) \] 
 \end{definition}
 
-\begin{proposition}{Explicit Expression of the LSE}{}[cite: 252]
-If $\bar{\sigma}_X^2 > 0$, the unique minimizers $(\hat{a}, \hat{b})$ of $\Delta(a,b)$ are given by: %[cite: 252]
-\[ \hat{a} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X^2}, \quad \hat{b} = \bar{Y}_n - \hat{a}\bar{X}_n \] %[cite: 252]
-Note that the regression line passes through the center of mass $(\bar{X}_n, \bar{Y}_n)$. %[cite: 252]
+\begin{proposition}{Explicit Expression of the LSE}{}
+If $\bar{\sigma}_X^2 > 0$, the unique minimizers $(\hat{a}, \hat{b})$ of $\Delta(a,b)$ are given by: 
+\[ \hat{a} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X^2}, \quad \hat{b} = \bar{Y}_n - \hat{a}\bar{X}_n \] 
+Note that the regression line passes through the center of mass $(\bar{X}_n, \bar{Y}_n)$. 
 \end{proposition}
 
-\begin{proof}[Proof] %[cite: 253]
-Rewrite each residual by adding and subtracting $(\hat{a}X_i + \hat{b})$: %[cite: 253]
+\begin{proof}[Proof] 
+Rewrite each residual by adding and subtracting $(\hat{a}X_i + \hat{b})$: 
 \begin{align*}
     \Delta(a,b) &= \sum_{i=1}^n \Big( \big(Y_i - (\hat{a}X_i + \hat{b})\big) + \big((\hat{a} - a)X_i + (\hat{b} - b)\big) \Big)^2 \\
     &= \sum_{i=1}^n (Y_i - (\hat{a}X_i + \hat{b}))^2 + \sum_{i=1}^n ((\hat{a} - a)X_i + (\hat{b} - b))^2 + I_3
-\end{align*} %[cite: 253]
-where the cross-term $I_3$ is: %[cite: 253]
-\[ I_3 = 2\sum_{i=1}^n (Y_i - (\hat{a}X_i + \hat{b}))((\hat{a} - a)X_i + (\hat{b} - b)) \] %[cite: 253]
-Using $\hat{b} = \bar{Y}_n - \hat{a}\bar{X}_n$, we note that $Y_i - (\hat{a}X_i + \hat{b}) = (Y_i - \bar{Y}_n) - \hat{a}(X_i - \bar{X}_n)$, which sums to $0$ over $i = 1, \dots, n$. Expanding $I_3$: %[cite: 253]
+\end{align*} 
+where the cross-term $I_3$ is: 
+\[ I_3 = 2\sum_{i=1}^n (Y_i - (\hat{a}X_i + \hat{b}))((\hat{a} - a)X_i + (\hat{b} - b)) \] 
+Using $\hat{b} = \bar{Y}_n - \hat{a}\bar{X}_n$, we note that $Y_i - (\hat{a}X_i + \hat{b}) = (Y_i - \bar{Y}_n) - \hat{a}(X_i - \bar{X}_n)$, which sums to $0$ over $i = 1, \dots, n$. Expanding $I_3$: 
 \begin{align*}
     I_3 &= 2(\hat{a} - a)\sum_{i=1}^n \big((Y_i - \bar{Y}_n) - \hat{a}(X_i - \bar{X}_n)\big)X_i + 2(\hat{b} - b)\sum_{i=1}^n \big((Y_i - \bar{Y}_n) - \hat{a}(X_i - \bar{X}_n)\big) \\
     &= 2(\hat{a} - a)\left(\sum_{i=1}^n (Y_i - \bar{Y}_n)(X_i - \bar{X}_n) - \hat{a}\sum_{i=1}^n (X_i - \bar{X}_n)^2\right) + 0 \\
     &= 2(\hat{a} - a)(n\bar{\sigma}_{XY} - \hat{a}n\bar{\sigma}_X^2) = 0
-\end{align*} %[cite: 253]
-since $\hat{a} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X^2}$ and $\sum_{i=1}^n (Y_i - \bar{Y}_n)\bar{X}_n = 0$. %[cite: 253]
-In the decomposition of $\Delta(a,b)$, the first term does not depend on $(a,b)$ and the second term is non-negative, achieving its minimum of $0$ uniquely when $(a,b) = (\hat{a}, \hat{b})$. %[cite: 253]
+\end{align*} 
+since $\hat{a} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X^2}$ and $\sum_{i=1}^n (Y_i - \bar{Y}_n)\bar{X}_n = 0$. 
+In the decomposition of $\Delta(a,b)$, the first term does not depend on $(a,b)$ and the second term is non-negative, achieving its minimum of $0$ uniquely when $(a,b) = (\hat{a}, \hat{b})$. 
 \end{proof}
 
-\begin{definition}{Coefficient of Determination ($R^2$)}{}[cite: 254]
-Let $\hat{Y}_i = \hat{g}(X_i)$ denote the fitted values of $Y_i$ for $1 \le i \le n$. The \textbf{$R$-squared coefficient} (goodness-of-fit) is defined by: %[cite: 254]
-\[ R^2 = 1 - \frac{\frac{1}{n}\sum_{i=1}^n (Y_i - \hat{Y}_i)^2}{\bar{\sigma}_Y^2} \] %[cite: 254]
-Values of $R^2$ close to $1$ indicate an excellent linear fit. %[cite: 254]
+\begin{definition}{Coefficient of Determination ($R^2$)}{}
+Let $\hat{Y}_i = \hat{g}(X_i)$ denote the fitted values of $Y_i$ for $1 \le i \le n$. The \textbf{$R$-squared coefficient} (goodness-of-fit) is defined by: 
+\[ R^2 = 1 - \frac{\frac{1}{n}\sum_{i=1}^n (Y_i - \hat{Y}_i)^2}{\bar{\sigma}_Y^2} \] 
+Values of $R^2$ close to $1$ indicate an excellent linear fit. 
 \end{definition}
 
-\begin{proposition}{$R^2$ in Simple Linear Regression}{}[cite: 254]
-Let $\hat{Y}_i = \hat{a}X_i + \hat{b}$ with $(\hat{a}, \hat{b})$ being the LSE. Then $R^2 = \bar{\rho}_{XY}^2$. %[cite: 254]
+\begin{proposition}{$R^2$ in Simple Linear Regression}{}
+Let $\hat{Y}_i = \hat{a}X_i + \hat{b}$ with $(\hat{a}, \hat{b})$ being the LSE. Then $R^2 = \bar{\rho}_{XY}^2$. 
 \end{proposition}
 
-\begin{proof}[Proof] %[cite: 254]
-Substituting $\hat{Y}_i = \hat{a}X_i + \bar{Y}_n - \hat{a}\bar{X}_n$, the mean squared residual is: %[cite: 254]
+\begin{proof}[Proof] 
+Substituting $\hat{Y}_i = \hat{a}X_i + \bar{Y}_n - \hat{a}\bar{X}_n$, the mean squared residual is: 
 \begin{align*}
     \frac{1}{n}\sum_{i=1}^n (Y_i - \hat{Y}_i)^2 &= \frac{1}{n}\sum_{i=1}^n \big((Y_i - \bar{Y}_n) - \hat{a}(X_i - \bar{X}_n)\big)^2 \\
     &= \frac{1}{n}\sum_{i=1}^n (Y_i - \bar{Y}_n)^2 - 2\hat{a}\frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)(Y_i - \bar{Y}_n) + \hat{a}^2\frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)^2 \\
     &= \bar{\sigma}_Y^2 - 2\hat{a}\bar{\sigma}_{XY} + \hat{a}^2\bar{\sigma}_X^2
-\end{align*} %[cite: 254]
-Substituting $\hat{a} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X^2}$ gives: %[cite: 254]
-\[ \frac{1}{n}\sum_{i=1}^n (Y_i - \hat{Y}_i)^2 = \bar{\sigma}_Y^2 - 2\frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2} + \frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2} = \bar{\sigma}_Y^2 - \frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2} = \bar{\sigma}_Y^2 \left(1 - \frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2 \bar{\sigma}_Y^2}\right) = \bar{\sigma}_Y^2(1 - \bar{\rho}_{XY}^2) \] %[cite: 254]
-Plugging this back into the definition of $R^2$ yields $R^2 = 1 - (1 - \bar{\rho}_{XY}^2) = \bar{\rho}_{XY}^2$. %[cite: 254]
+\end{align*} 
+Substituting $\hat{a} = \frac{\bar{\sigma}_{XY}}{\bar{\sigma}_X^2}$ gives: 
+\[ \frac{1}{n}\sum_{i=1}^n (Y_i - \hat{Y}_i)^2 = \bar{\sigma}_Y^2 - 2\frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2} + \frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2} = \bar{\sigma}_Y^2 - \frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2} = \bar{\sigma}_Y^2 \left(1 - \frac{\bar{\sigma}_{XY}^2}{\bar{\sigma}_X^2 \bar{\sigma}_Y^2}\right) = \bar{\sigma}_Y^2(1 - \bar{\rho}_{XY}^2) \] 
+Plugging this back into the definition of $R^2$ yields $R^2 = 1 - (1 - \bar{\rho}_{XY}^2) = \bar{\rho}_{XY}^2$. 
 \end{proof}
 
 \end{document}
