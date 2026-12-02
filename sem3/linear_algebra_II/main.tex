@@ -1369,4 +1369,73 @@ $$ P(u)\big(V(u)Q(u)(x)\big) = V(u)\big(P(u)Q(u)(x)\big) = V(u)(0) = 0 \implies 
 Thus $x$ decomposes into an element of $\ker(Q(u))$ and an element of $\ker(P(u))$, completing the proof.
 \end{proof}
 
+% ============================================================
+%  LECTURE 10: SOLVING LINEAR SYSTEMS
+% ============================================================
+\section{Lecture 10: Solving Linear Systems}
+
+Consider a system of $N$ linear equations in $N$ unknowns over a field $\mathbb{K}$: %[cite: 64]
+$$
+\begin{cases}
+a_{11} x_1 + a_{12} x_2 + \dots + a_{1N} x_N = y_1 \\
+a_{21} x_1 + a_{22} x_2 + \dots + a_{2N} x_N = y_2 \\
+\qquad\qquad\qquad \vdots \\
+a_{N1} x_1 + a_{N2} x_2 + \dots + a_{NN} x_N = y_N
+\end{cases}
+$$
+In matrix form, this system is written as $AX = Y$, where $A = (a_{ij}) \in \mathcal{M}_N(\mathbb{K})$ is the coefficient matrix, $X = (x_1, \dots, x_N)^T \in \mathbb{K}^N$ is the unknown vector, and $Y = (y_1, \dots, y_N)^T \in \mathbb{K}^N$ is the right-hand side vector. Given $A$ and $Y$, our goal is to find $X$. %[cite: 64]
+
+\subsection{Method 1: Gaussian Elimination and LU Decomposition}
+
+\begin{remark}{Gaussian Elimination Algorithm}{}
+Assume the top-left pivot entry satisfies $a_{11} \neq 0$. We can eliminate the variable $x_1$ from all subsequent rows ($i \ge 2$) by subtracting the appropriate multiple $\frac{a_{i1}}{a_{11}}$ of the first row from row $i$, ensuring that the updated entries satisfy $a'_{i1} = 0$ for all $i > 1$. Repeating this procedure inductively down the diagonal pivots transforms the matrix $A$ into an upper triangular form $U$. %[cite: 64]
+\end{remark}
+
+\begin{theorem}{LU Decomposition}{}
+If Gaussian elimination succeeds without requiring row swaps (i.e., all encountered pivots are non-zero), it yields an \textbf{LU decomposition} of the matrix $A$:
+$$ A = L \times U $$
+where $L \in \mathcal{M}_N(\mathbb{K})$ is a unit lower triangular matrix (with $1$'s on the diagonal) and $U \in \mathcal{M}_N(\mathbb{K})$ is an upper triangular matrix. %[cite: 64, 65]
+\end{theorem}
+\begin{proof}
+For $i \neq j$ and $\lambda \in \mathbb{K}$, consider the elementary \textbf{transvection matrix} $T_{i,j}(\lambda) = I_N + \lambda E_{ij}$, where $E_{ij}$ has $1$ at entry $(i,j)$ and $0$ elsewhere. %[cite: 65]
+
+Multiplying a matrix $M$ on the left by $T_{i,j}(\lambda)$ performs the elementary row operation $R_i \leftarrow R_i + \lambda R_j$. %[cite: 65]
+During Gaussian elimination, we only eliminate entries below the diagonal, meaning we only apply operations with $i > j$ (so each $T_{i,j}(\lambda)$ is unit lower triangular). Applying a sequence of such operations reduces $A$ to an upper triangular matrix $U$:
+$$ T_{k} \cdots T_2 T_1 A = U. $$
+Since the inverse of $T_{i,j}(\lambda)$ is $T_{i,j}(-\lambda)$, and the product of unit lower triangular matrices is again unit lower triangular, setting $L = (T_k \cdots T_2 T_1)^{-1} = T_1^{-1} T_2^{-1} \cdots T_k^{-1}$ gives $A = LU$. %[cite: 65]
+\end{proof}
+
+\subsection{Method 2: Cramer's Rule and the Comatrix}
+
+When $A \in GL_N(\mathbb{K})$ is invertible, the system $AX = Y$ has the unique solution $X = A^{-1}Y$. %[cite: 65]
+
+\begin{definition}{Comatrix (Cofactor Matrix)}{}
+For any square matrix $A \in \mathcal{M}_N(\mathbb{K})$, its \textbf{comatrix} (or matrix of cofactors), denoted $\operatorname{Com}(A)$, is the $N \times N$ matrix defined entrywise by:
+$$ \operatorname{Com}(A)_{ij} = (-1)^{i+j} \det(A_{\hat{i},\hat{j}}) $$
+where $A_{\hat{i},\hat{j}} \in \mathcal{M}_{N-1}(\mathbb{K})$ is the submatrix obtained by deleting row $i$ and column $j$ from $A$. %[cite: 66]
+\end{definition}
+
+\begin{theorem}{Cofactor Expansion Identity}{}
+For every square matrix $A \in \mathcal{M}_N(\mathbb{K})$, we have:
+$$ A \cdot \operatorname{Com}(A)^T = \operatorname{Com}(A)^T \cdot A = \det(A) I_N. $$ %[cite: 66]
+\end{theorem}
+\begin{proof}
+Recall the Laplace expansion of the determinant of any matrix $M \in \mathcal{M}_N(\mathbb{K})$ along a fixed column $j_0$:
+$$ \det(M) = \sum_{i=1}^N (-1)^{i+j_0} M_{i,j_0} \det(M_{\hat{i},\hat{j}_0}). $$ %[cite: 66]
+Similarly, expanding along a fixed row $i$ gives $\det(M) = \sum_{k=1}^N (-1)^{i+k} M_{ik} \det(M_{\hat{i},\hat{k}})$. Now compute the $(i, j)$ entry of the product $A \cdot \operatorname{Com}(A)^T$:
+$$ \big(A \cdot \operatorname{Com}(A)^T\big)_{ij} = \sum_{k=1}^N A_{ik} \big(\operatorname{Com}(A)^T\big)_{kj} = \sum_{k=1}^N A_{ik} \operatorname{Com}(A)_{jk} = \sum_{k=1}^N (-1)^{j+k} A_{ik} \det(A_{\hat{j},\hat{k}}). $$ %[cite: 66, 67]
+\begin{itemize}
+    \item \textbf{Diagonal entries ($i = j$):} The sum becomes $\sum_{k=1}^N (-1)^{i+k} A_{ik} \det(A_{\hat{i},\hat{k}})$, which is precisely the Laplace expansion of $\det(A)$ along row $i$. Hence $\big(A \cdot \operatorname{Com}(A)^T\big)_{ii} = \det(A)$. %[cite: 66]
+    \item \textbf{Off-diagonal entries ($i \neq j$):} Construct an auxiliary matrix $\tilde{A}$ identical to $A$, except that row $j$ is replaced by a copy of row $i$. Since $\tilde{A}$ has two identical rows (rows $i$ and $j$), it is non-invertible and $\det(\tilde{A}) = 0$. Expanding $\det(\tilde{A})$ along row $j$ (noting that $\tilde{A}_{jk} = A_{ik}$ and $\tilde{A}_{\hat{j},\hat{k}} = A_{\hat{j},\hat{k}}$) gives:
+    $$ 0 = \det(\tilde{A}) = \sum_{k=1}^N (-1)^{j+k} A_{ik} \det(A_{\hat{j},\hat{k}}) = \big(A \cdot \operatorname{Com}(A)^T\big)_{ij}. $$ %[cite: 67]
+\end{itemize}
+Combining both cases yields $A \cdot \operatorname{Com}(A)^T = \det(A) I_N$ (and $\operatorname{Com}(A)^T \cdot A = \det(A) I_N$ follows analogously by expanding along columns). %[cite: 66]
+\end{proof}
+
+\begin{corollary}{Cramer's Rule (Matrix Inversion Formula)}{}
+If $A \in GL_N(\mathbb{K})$ is invertible ($\det(A) \neq 0$), then its inverse is given by:
+$$ A^{-1} = \frac{1}{\det(A)} \operatorname{Com}(A)^T. $$ %[cite: 65]
+Consequently, the unique solution to $AX = Y$ is $X = \frac{1}{\det(A)} \operatorname{Com}(A)^T Y$. %[cite: 65]
+\end{corollary}
+
 \end{document}
