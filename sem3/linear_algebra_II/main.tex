@@ -1438,4 +1438,80 @@ $$ A^{-1} = \frac{1}{\det(A)} \operatorname{Com}(A)^T. $$ %[cite: 65]
 Consequently, the unique solution to $AX = Y$ is $X = \frac{1}{\det(A)} \operatorname{Com}(A)^T Y$. %[cite: 65]
 \end{corollary}
 
+
+
+
+
+
+
+
+
+
+% ============================================================
+%  APPENDIX: COURSE SUMMARY & COMMON PITFALLS
+% ============================================================
+\newpage
+\appendix
+\section{Summary of Endomorphism Reduction}
+
+Let $\mathbb{K}$ be a field, $E$ a $\mathbb{K}$-vector space of finite dimension $n$, and $\mathcal{E}$ a basis of $E$. For an endomorphism $u \in \mathcal{L}(E)$ with matrix $M = \operatorname{Mat}_{\mathcal{E}}(u) \in \mathcal{M}_n(\mathbb{K})$, the reduction workflow proceeds in two main steps.
+
+\subsection{Step 1: Polynomial Invariants}
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{5.5cm} p{5.5cm}}
+\toprule
+Property & Characteristic Polynomial ($\chi_u$) & Minimal Polynomial ($P_u$) \\
+\midrule
+Definition & $\chi_u(X) := \det(X\operatorname{Id} - u) = \det(XI_n - M)$ & Unique monic polynomial of smallest degree such that $P_u(u) = 0_{\mathcal{L}(E)}$ \\
+\addlinespace
+Key Theorem & \textbf{Cayley-Hamilton:} $\chi_u(u) = 0_{\mathcal{L}(E)}$ & Divides any polynomial that cancels $u$; in particular, $P_u \mid \chi_u$ \\
+\addlinespace
+Roots & $\{\text{roots of } \chi_u \text{ in } \mathbb{K}\} = \operatorname{Sp}(u)$ & $\{\text{roots of } P_u \text{ in } \mathbb{K}\} = \operatorname{Sp}(u)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Step 2: Decomposition Cases}
+
+Depending on how the minimal polynomial $P_u$ factors over $\mathbb{K}$, exactly one of three cases holds:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\bfseries}p{3.2cm} p{5.2cm} p{5.6cm}}
+\toprule
+Factorization of $P_u$ & Structural Consequence & Matrix Form \& Decompositions \\
+\midrule
+(i) $P_u$ does not split &
+Contains irreducible factors of degree $\ge 2$ (cannot occur over algebraically closed fields like $\mathbb{C}$). &
+No global triangular or diagonal form over $\mathbb{K}$. May admit invariant subspaces (block form) or simplify over a field extension $\mathbb{L} \supset \mathbb{K}$. \\
+\midrule
+(ii) $P_u$ splits in $\mathbb{K}$ &
+$u$ is \textbf{trigonalizable} (can be put in upper triangular form). &
+$\exists$ basis $\mathcal{B}$ such that $T = \operatorname{Mat}_{\mathcal{B}}(u)$ is triangular ($M = PTP^{-1}$):
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Jordan-Chevalley:} Unique $u = d + n$ with $d$ diagonalizable, $n$ nilpotent, and $dn = nd$.
+    \item \textbf{Jordan Normal Form:} $T$ built from Jordan blocks.
+    \item \textbf{Schur ($\mathbb{K}=\mathbb{R}$):} $P$ can be chosen orthogonal.
+\end{itemize} \\
+\midrule
+(iii) $P_u$ splits with simple roots &
+$u$ is \textbf{diagonalizable} (sufficient condition: $\chi_u$ splits with simple roots). &
+$\exists$ basis $\mathcal{B}$ of eigenvectors such that $\Delta = \operatorname{Mat}_{\mathcal{B}}(u)$ is diagonal ($M = P\Delta P^{-1}$). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Guidelines and Common Mistakes to Avoid}
+
+\begin{remark}{Exam Checklist \& Pitfalls}{}
+\begin{itemize}
+    \item \textbf{Existence of eigenvalues:} An endomorphism does not always have an eigenvalue over a general field (e.g., a rotation in $\mathbb{R}^2$ by an angle $\theta \in (0, \pi)$ has no real eigenvalues). Over an algebraically closed field such as $\mathbb{C}$, $P_u$ always has at least one root, guaranteeing an eigenvalue.
+    \item \textbf{Zero spectrum $\neq$ zero map:} An endomorphism whose only eigenvalue is $0$ is not necessarily the zero map—any non-zero nilpotent endomorphism has $\operatorname{Sp}(u) = \{0\}$.
+    \item \textbf{Distinct eigenvalues are sufficient, not necessary:} Having $n$ distinct eigenvalues guarantees that $\chi_u$ (and hence $P_u$) splits with simple roots, so $u$ is diagonalizable. However, $u$ can still be diagonalizable with repeated eigenvalues (e.g., $\operatorname{Id}_E$).
+    \item \textbf{Case distinctions with parameters:} When determining $P_u$ or diagonalizability for a matrix depending on parameters $\lambda, \mu \in \operatorname{Sp}(u)$, always treat the cases $\lambda = \mu$ and $\lambda \neq \mu$ separately.
+    \item \textbf{Jordan-Chevalley form:} Applying the Jordan-Chevalley decomposition to a matrix gives $M = D + N$ where $D$ is \emph{diagonalizable} (not necessarily already diagonal in the initial basis). %[cite: 68]
+\end{itemize}
+\end{remark}
+
 \end{document}
