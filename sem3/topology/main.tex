@@ -1211,12 +1211,12 @@ Let $K$ be a compact subset of a normed vector space $E$, and let $f: K \to F$ b
 \end{theorem}
 \begin{proof}
 Assume for contradiction that $f|_K$ is not uniformly continuous.
-Then there exists $\epsilon > 0$ such that for all $\delta > 0$, there exist points $(\tilde{x}_\delta, \tilde{y}_\delta) \in K^2$ satisfying $d_E(\tilde{x}_\delta, \tilde{y}_\delta) < \delta$ but $d_F(f(\tilde{x}_\delta), f(\tilde{y}_\delta)) \ge \epsilon$.
+Then there exists $\varepsilon > 0$ such that for all $\delta > 0$, there exist points $(\tilde{x}_\delta, \tilde{y}_\delta) \in K^2$ satisfying $d_E(\tilde{x}_\delta, \tilde{y}_\delta) < \delta$ but $d_F(f(\tilde{x}_\delta), f(\tilde{y}_\delta)) \ge \varepsilon$.
 For each $n \in \N$, we set $\delta = \frac{1}{n+1}$, and define $x_n = \tilde{x}_{1/(n+1)} \in K$ and $y_n = \tilde{y}_{1/(n+1)} \in K$.
 Since $K$ is compact, the sequence $(x_n)_{n \in \N}$ has a convergent subsequence. Thus, there exists a strictly increasing function $\varphi: \N \to \N$ such that $x_{\varphi(n)} \to x_\infty \in K$.
 We know $d_E(x_{\varphi(n)}, y_{\varphi(n)}) \le \frac{1}{\varphi(n)+1} \le \frac{1}{n+1} \to 0$. Thus, $y_{\varphi(n)}$ also converges to $x_\infty$.
 Because $f$ is continuous at $x_\infty$, we have $f(x_{\varphi(n)}) \to f(x_\infty)$ and $f(y_{\varphi(n)}) \to f(x_\infty)$.
-This implies that $d_F(f(x_{\varphi(n)}), f(y_{\varphi(n)})) \to 0$ as $n \to \infty$. This contradicts our assumption that the distance is always $\ge \epsilon$.
+This implies that $d_F(f(x_{\varphi(n)}), f(y_{\varphi(n)})) \to 0$ as $n \to \infty$. This contradicts our assumption that the distance is always $\ge \varepsilon$.
 \end{proof}
 
 % ── Lecture 6 ───────────────────────────────────────────────
@@ -1280,7 +1280,7 @@ Because $\R$ is complete, each coordinate sequence converges, which implies $\su
 
 \subsection{Cauchy Completeness}
 \begin{definition}{Cauchy Sequence}{cauchy_def}
-Let $(X, d)$ be a metric space. A sequence $(x_n)_{n \in \N}$ is \textbf{Cauchy} if for all $\epsilon > 0$, there exists $N \in \N$ such that for all $m, n \ge N$, $d(x_n, x_m) < \epsilon$.
+Let $(X, d)$ be a metric space. A sequence $(x_n)_{n \in \N}$ is \textbf{Cauchy} if for all $\varepsilon > 0$, there exists $N \in \N$ such that for all $m, n \ge N$, $d(x_n, x_m) < \varepsilon$.
 \end{definition}
 
 \begin{definition}{Cauchy Complete Metric Space}{cauchy_complete}
@@ -1754,5 +1754,179 @@ In particular, when $m = 1$ (so $\varphi: \Omega \to \R$ is a numerical function
 \begin{proposition}{Matrix Representation of the Differential}{jacobian_matrix_rep}
 If $\varphi: \Omega \to \R^m$ (with $\Omega \subset \R^d$ open) is differentiable at $w \in \Omega$, then $\operatorname{Jac}(\varphi)_w$ is well-defined, and it is the matrix of the linear map $d\varphi_w \in \mathcal{L}(\R^d, \R^m)$ with respect to the canonical bases $(e_1, \dots, e_d)$ of $\R^d$ and $(f_1, \dots, f_m)$ of $\R^m$. That is, for every $h = (h_1, \dots, h_d)^T \in \R^d$, $d\varphi_w(h) = \operatorname{Jac}(\varphi)_w \, h$.
 \end{proposition}
+
+% ── Lecture 10 ──────────────────────────────────────────────
+\section{Lecture 10: Second-Order Derivatives}
+Let $(E, N_E)$ and $(F, N_F)$ be normed vector spaces over $\R$ (for instance, $F = \R^m$), let $\Omega \subset E$ be a non-empty open subset, and let $f: \Omega \to F$ be a map.
+
+\subsection{Second-Order Expansion and Twice Differentiability}
+\begin{definition}{Bilinear Maps}{bilinear_def}
+A map $B: E \times E \to F$ is \textbf{bilinear} if it is linear with respect to each variable separately, or equivalently, if for all finite index sets $I, J$, all scalars $(\lambda_i)_{i \in I}, (\mu_j)_{j \in J} \subset \R$, and all vectors $(u_i)_{i \in I}, (v_j)_{j \in J} \subset E$:
+\[
+B\left(\sum_{i \in I} \lambda_i u_i, \sum_{j \in J} \mu_j v_j\right) = \sum_{i \in I} \sum_{j \in J} \lambda_i \mu_j B(u_i, v_j).
+\]
+We denote by $\operatorname{Bil}_c(E, F)$ the vector space of continuous bilinear maps from $E \times E$ to $F$.
+\end{definition}
+
+\begin{definition}{Second-Order Expansion}{second_order_exp_def}
+We say that $f: \Omega \to F$ admits a \textbf{second-order expansion} at $w \in \Omega$ if $f$ is differentiable at $w$ and there exists a continuous bilinear map $B \in \operatorname{Bil}_c(E, F)$ such that, as $h \to 0_E$:
+\[
+f(w + h) = f(w) + df_w(h) + B(h, h) + o_0\big(N_E(h)^2\big).
+\]
+\end{definition}
+
+\begin{remark}{Symmetry of the Quadratic Term}{sym_bilinear_rem}
+In Definition \ref{def:second_order_exp_def}, one can always assume without loss of generality that $B$ is \textbf{symmetric}, meaning $B(x, y) = B(y, x)$ for all $x, y \in E$. Indeed, replacing $B$ by its symmetrization $\tilde{B}(x, y) = \frac{1}{2}\big(B(x, y) + B(y, x)\big)$ yields a symmetric continuous bilinear map satisfying $\tilde{B}(h, h) = B(h, h)$ for every $h \in E$.
+\end{remark}
+
+\begin{definition}{Twice Differentiable Maps and Second-Order Differential}{twice_diff_def}
+We say that $f: \Omega \to F$ is \textbf{twice differentiable} at $w \in \Omega$ if:
+\begin{enumerate}
+    \item there exists an open neighborhood $U \subset \Omega$ of $w$ such that $f$ is differentiable on $U$, and
+    \item the differential map $df: U \to \mathcal{L}(E, F)$ is differentiable at $w$.
+\end{enumerate}
+In this case, $d(df)_w \in \mathcal{L}\big(E, \mathcal{L}(E, F)\big)$, so for every $h \in E$, $d(df)_w(h) \in \mathcal{L}(E, F)$, and for every $k \in E$, $d(df)_w(h)(k) \in F$. Under the canonical isometric isomorphism
+\[
+\mathcal{L}\big(E, \mathcal{L}(E, F)\big) \xrightarrow{\;\sim\;} \operatorname{Bil}_c(E, F), \qquad L \longmapsto \big((h, k) \mapsto L(h)(k)\big),
+\]
+we denote by $d^2 f_w \in \operatorname{Bil}_c(E, F)$ the continuous bilinear map associated with $d(df)_w$, defined by:
+\[
+d^2 f_w(h, k) = d(df)_w(h)(k) \qquad (\forall h, k \in E),
+\]
+and call $d^2 f_w$ the \textbf{second-order differential} of $f$ at $w$.
+\end{definition}
+
+\begin{proposition}{Second-Order Formula}{taylor_young_2}
+If $f: \Omega \to F$ is twice differentiable at $w \in \Omega$, then $f$ admits the following second-order expansion at $w$ as $h \to 0_E$:
+\[
+f(w + h) = f(w) + df_w(h) + \frac{1}{2} d^2 f_w(h, h) + o_0\big(N_E(h)^2\big).
+\]
+\end{proposition}
+\begin{proof}
+We prove this under the additional assumption that $df: U \to \mathcal{L}(E, F)$ is $C^1$ on an open neighborhood $U \subset \Omega$ of $w$ (the general case holds without this extra hypothesis via the Mean Value Inequality).
+
+Choose $r > 0$ such that $B_E(w, r) \subset U$, and fix $h \in B_E(0, r)$ so that $w + t h \in U$ for all $t \in [0, 1]$. Consider the curve $\mu: [0, 1] \to F$ defined by $\mu(t) = f(w + t h)$. By the chain rule, $\mu$ is differentiable on $[0, 1]$ with derivative:
+\[
+\mu'(t) = df_{w + t h}(h) \in F \qquad (\forall t \in [0, 1]).
+\]
+Since $t \mapsto df_{w + t h}$ is continuous from $[0, 1]$ to $\mathcal{L}(E, F)$ and the evaluation map $L \mapsto L(h)$ from $\mathcal{L}(E, F)$ to $F$ is continuous linear, $\mu': [0, 1] \to F$ is continuous, i.e., $\mu \in C^1([0, 1], F)$. By the Fundamental Theorem of Calculus:
+\[
+f(w + h) - f(w) = \mu(1) - \mu(0) = \int_0^1 \mu'(t) \, dt = \int_0^1 df_{w + t h}(h) \, dt.
+\]
+Because $df: U \to \mathcal{L}(E, F)$ is differentiable at $w$, for $u \in E$ small enough we can write
+\[
+df_{w + u} = df_w + d(df)_w(u) + \eta(u),
+\]
+where $\eta(u) = o_0(u)$ in $\mathcal{L}(E, F)$, meaning $|||\eta(u)||| = o_0\big(N_E(u)\big)$ as $u \to 0_E$. Evaluating at $h \in E$ with $u = t h$ ($t \in [0, 1]$) and using $d(df)_w(t h)(h) = t \, d^2 f_w(h, h)$, we obtain:
+\[
+df_{w + t h}(h) = df_w(h) + t \, d^2 f_w(h, h) + \eta(t h)(h).
+\]
+For all $t \in [0, 1]$, we have $N_F\big(\eta(t h)(h)\big) \le |||\eta(t h)||| \, N_E(h)$, and since $N_E(t h) = t N_E(h) \le N_E(h)$, it follows that $\sup_{t \in [0, 1]} N_F\big(\eta(t h)(h)\big) = o_0\big(N_E(h)^2\big)$ as $h \to 0_E$. Integrating over $t \in [0, 1]$ yields:
+\begin{align*}
+f(w + h) - f(w) &= \int_0^1 df_w(h) \, dt + \left(\int_0^1 t \, dt\right) d^2 f_w(h, h) + \int_0^1 \eta(t h)(h) \, dt \\
+&= df_w(h) + \frac{1}{2} d^2 f_w(h, h) + o_0\big(N_E(h)^2\big).
+\end{align*}
+\end{proof}
+
+\subsection{$C^2$ Regularity, Hessian Matrix, and Schwarz's Theorem}
+\begin{definition}{$C^2$ Maps}{c2_def}
+A map $f: \Omega \to F$ is \textbf{twice continuously differentiable} (or $C^2$) on $\Omega$ if $f$ is $C^1$ on $\Omega$ and $df: \Omega \to \mathcal{L}(E, F)$ is $C^1$ on $\Omega$.
+\end{definition}
+
+\begin{remark}{Identification with the Gradient when $E = \R^d$ and $F = \R$}{c2_grad_rem}
+Let $\Omega \subset \R^d$ be open and $f: \Omega \to \R$. Let $J: \R^d \xrightarrow{\sim} \mathcal{L}(\R^d, \R)$ be the canonical linear isomorphism defined by $J(v)(h) = \inner{v}{h} = \sum_{i=1}^d h_i v_i$ for all $v, h \in \R^d$. Then:
+\begin{itemize}
+    \item If $f$ is differentiable on $\Omega$, we have $df = J \circ \nabla f: \Omega \to \mathcal{L}(\R^d, \R)$.
+    \item $f \in C^2(\Omega, \R)$ if and only if $\nabla f: \Omega \to \R^d$ is $C^1$ on $\Omega$.
+\end{itemize}
+\end{remark}
+
+\begin{definition}{Second-Order Partial Derivatives and Hessian Matrix}{hessian_def}
+Let $\Omega \subset \R^d$ be open, $f: \Omega \to \R$, and $w \in \Omega$.
+\begin{itemize}
+    \item For $i, j \in \{1, \dots, d\}$, if $\frac{\partial f}{\partial x_j}$ exists on a neighborhood of $w$ and is differentiable with respect to $x_i$ at $w$, we define the \textbf{second-order partial derivative} of $f$ at $w$ with respect to $x_j$ and then $x_i$ as:
+    \[
+    \frac{\partial^2 f}{\partial x_i \partial x_j}(w) = \frac{\partial}{\partial x_i}\left(\frac{\partial f}{\partial x_j}\right)(w) \in \R
+    \]
+    (with notation $\frac{\partial^2 f}{\partial x_i^2}(w)$ when $i = j$). Note that a priori the order of differentiation matters.
+    \item When all second-order partial derivatives of $f$ exist at $w$, the \textbf{Hessian matrix} of $f$ at $w$ is the $d \times d$ matrix:
+    \[
+    H(f)_w = \left(\frac{\partial^2 f}{\partial x_i \partial x_j}(w)\right)_{1 \le i, j \le d} = \begin{pmatrix}
+    \frac{\partial^2 f}{\partial x_1^2}(w) & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_d}(w) \\
+    \vdots & \ddots & \vdots \\
+    \frac{\partial^2 f}{\partial x_d \partial x_1}(w) & \cdots & \frac{\partial^2 f}{\partial x_d^2}(w)
+    \end{pmatrix} \in M_d(\R).
+    \]
+\end{itemize}
+\end{definition}
+
+\begin{theorem}{Schwarz's Theorem}{schwarz_thm}
+Let $\Omega \subset \R^d$ be open and $f: \Omega \to \R$. Fix $i, j \in \{1, \dots, d\}$ with $i \neq j$, and assume that $\frac{\partial f}{\partial x_i}$, $\frac{\partial f}{\partial x_j}$, $\frac{\partial^2 f}{\partial x_i \partial x_j}$, and $\frac{\partial^2 f}{\partial x_j \partial x_i}$ exist on $\Omega$, and that $\frac{\partial^2 f}{\partial x_i \partial x_j}$ and $\frac{\partial^2 f}{\partial x_j \partial x_i}$ are continuous on $\Omega$. Then:
+\[
+\frac{\partial^2 f}{\partial x_i \partial x_j}(w) = \frac{\partial^2 f}{\partial x_j \partial x_i}(w) \qquad (\forall w \in \Omega).
+\]
+\end{theorem}
+\begin{proof}
+By fixing all coordinates except $x_i$ and $x_j$ and relabeling, we may assume without loss of generality that $d = 2$, $i = 1$, and $j = 2$. Fix $w \in \Omega$ and choose $r > 0$ such that $B_\infty(w, r) \subset \Omega$. For $s, t \in (-r, r) \setminus \{0\}$, consider the double difference:
+\[
+D(s, t) = f(w + s e_1 + t e_2) - f(w + s e_1) - f(w + t e_2) + f(w).
+\]
+Define $\mu: [0, s] \to \R$ (or $[s, 0]$ if $s < 0$) by $\mu(u) = f(w + u e_1 + t e_2) - f(w + u e_1)$, so that $D(s, t) = \mu(s) - \mu(0)$. The function $\mu$ is differentiable with derivative:
+\[
+\mu'(u) = \frac{\partial f}{\partial x_1}(w + u e_1 + t e_2) - \frac{\partial f}{\partial x_1}(w + u e_1).
+\]
+Applying the 1D Mean Value Theorem to $\mu$ between $0$ and $s$, there exists $\alpha \in (0, 1)$ such that:
+\[
+D(s, t) = s \mu'(\alpha s) = s \left(\frac{\partial f}{\partial x_1}(w + \alpha s e_1 + t e_2) - \frac{\partial f}{\partial x_1}(w + \alpha s e_1)\right).
+\]
+Applying the 1D Mean Value Theorem next to $v \mapsto \frac{\partial f}{\partial x_1}(w + \alpha s e_1 + v e_2)$ between $0$ and $t$, there exists $\beta \in (0, 1)$ such that:
+\[
+D(s, t) = s t \frac{\partial^2 f}{\partial x_2 \partial x_1}(w + \alpha s e_1 + \beta t e_2).
+\]
+Reversing the roles of $s$ and $t$ (applying the Mean Value Theorem first in $t$ to $v \mapsto f(w + s e_1 + v e_2) - f(w + v e_2)$ and then in $s$), there similarly exist $\alpha', \beta' \in (0, 1)$ such that:
+\[
+D(s, t) = s t \frac{\partial^2 f}{\partial x_1 \partial x_2}(w + \alpha' s e_1 + \beta' t e_2).
+\]
+Dividing both equalities by $s t \neq 0$ gives:
+\[
+\frac{\partial^2 f}{\partial x_2 \partial x_1}(w + \alpha s e_1 + \beta t e_2) = \frac{\partial^2 f}{\partial x_1 \partial x_2}(w + \alpha' s e_1 + \beta' t e_2).
+\]
+Since $\alpha, \beta, \alpha', \beta' \in (0, 1)$, passing to the limit as $(s, t) \to (0, 0)$ (with $s, t \neq 0$) and using the continuity of $\frac{\partial^2 f}{\partial x_2 \partial x_1}$ and $\frac{\partial^2 f}{\partial x_1 \partial x_2}$ at $w$ yields:
+\[
+\frac{\partial^2 f}{\partial x_2 \partial x_1}(w) = \frac{\partial^2 f}{\partial x_1 \partial x_2}(w).
+\]
+\end{proof}
+
+\begin{remark}{}{}
+The hypotheses of Theorem \ref{schwarz_thm} are automatically satisfied whenever $f \in C^2(\Omega, \R)$.
+\end{remark}
+
+\begin{corollary}{Symmetry of the Hessian Matrix}{hessian_sym_cor}
+If $f \in C^2(\Omega, \R)$, then for every $w \in \Omega$, the Hessian matrix $H(f)_w$ is symmetric, i.e., $H(f)_w^T = H(f)_w$.
+\end{corollary}
+
+\begin{proposition}{Matrix Representation of $d^2 f_w$ via the Hessian}{d2f_hessian_prop}
+Let $\Omega \subset \R^d$ be open, $f \in C^2(\Omega, \R)$, and $w \in \Omega$. In the canonical basis $(e_1, \dots, e_d)$ of $\R^d$:
+\begin{enumerate}
+    \item For all $i, j \in \{1, \dots, d\}$, $d^2 f_w(e_i, e_j) = \frac{\partial^2 f}{\partial x_i \partial x_j}(w) = \big(H(f)_w\big)_{i, j}$.
+    \item For all $h = (h_1, \dots, h_d)^T \in \R^d$ and $k = (k_1, \dots, k_d)^T \in \R^d$:
+    \[
+    d^2 f_w(h, k) = \sum_{i=1}^d \sum_{j=1}^d h_i k_j \frac{\partial^2 f}{\partial x_i \partial x_j}(w) = \inner{h}{H(f)_w k} = h^T H(f)_w k.
+    \]
+\end{enumerate}
+In particular, $d^2 f_w$ is a symmetric bilinear form on $\R^d$, since for all $h, k \in \R^d$:
+\[
+d^2 f_w(h, k) = h^T H(f)_w k = \big(h^T H(f)_w k\big)^T = k^T H(f)_w^T h = k^T H(f)_w h = d^2 f_w(k, h).
+\]
+\end{proposition}
+
+\begin{corollary}{Coordinate Expansion of the Second-Order Formula in $\R^d$}{taylor_young_rd_cor}
+Let $\Omega \subset \R^d$ be open, $f \in C^2(\Omega, \R)$, and $w \in \Omega$. For $h = (h_1, \dots, h_d)^T \in \R^d$ small enough so that $[w, w + h] \subset \Omega$ (as $h \to 0_{\R^d}$), we have:
+\begin{align*}
+f(w + h) &= f(w) + df_w(h) + \frac{1}{2} d^2 f_w(h, h) + o_0\big(\|h\|^2\big) \\
+&= f(w) + \inner{\nabla f(w)}{h} + \frac{1}{2} \inner{h}{H(f)_w h} + o_0\big(\|h\|^2\big) \\
+&= f(w) + \sum_{i=1}^d \frac{\partial f}{\partial x_i}(w) h_i + \frac{1}{2} \sum_{i=1}^d \frac{\partial^2 f}{\partial x_i^2}(w) h_i^2 + \sum_{1 \le i < j \le d} \frac{\partial^2 f}{\partial x_i \partial x_j}(w) h_i h_j + o_0\big(\|h\|^2\big).
+\end{align*}
+\end{corollary}
 
 \end{document}
