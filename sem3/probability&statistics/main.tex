@@ -1421,61 +1421,61 @@ Plugging this back into the definition of $R^2$ yields $R^2 = 1 - (1 - \bar{\rho
 %  SECTION: REMINDERS ABOUT RANDOM VARIABLES
 % ============================================================
 
-\section{Reminders about Random Variables} %[cite: 256]
+\section{Reminders about Random Variables}
 
-\subsection{Definition and Cumulative Distribution Function} %[cite: 256, 258]
+\subsection{Definition and Cumulative Distribution Function}
 
-\begin{definition}{Real Random Variable}{}[cite: 256]
+\begin{definition}{Real Random Variable}{}
 Let $(\Omega, \mathcal{A}, \mathbb{P})$ be a probability space. A function $X: \Omega \to J \subset \mathbb{R}$ is a \textbf{random variable} on $(\Omega, \mathcal{A}, \mathbb{P})$ if for any $x \in \mathbb{R}$:
 \[ ``X \le x" := \{\omega \in \Omega : X(\omega) \le x\} = X^{-1}((-\infty, x]) \in \mathcal{A}. \]
-Consequently, $``X \le x"$ is an event in $\mathcal{A}$ and $\mathbb{P}(X \le x) = F_X(x)$ is well-defined. %[cite: 256]
+Consequently, $``X \le x"$ is an event in $\mathcal{A}$ and $\mathbb{P}(X \le x) = F_X(x)$ is well-defined.
 \end{definition}
 
-\begin{example}{Tossing a Coin Twice}{}[cite: 257]
+\begin{example}{Tossing a Coin Twice}{}
 A coin is tossed twice and we denote by $X$ the number of heads. Let $\Omega = \{(H,H), (H,T), (T,H), (T,T)\}$ and $\mathcal{A} = \mathcal{P}(\Omega)$. Then $X((H,H)) = 2$, $X((H,T)) = X((T,H)) = 1$, and $X((T,T)) = 0$, so $X(\Omega) = \{0, 1, 2\} \subset \mathbb{R}$.
 \begin{itemize}
     \item For $x < 0$: $\{X \le x\} = \emptyset \in \mathcal{A}$
     \item For $0 \le x < 1$: $\{X \le x\} = \{(T,T)\} \in \mathcal{A}$
     \item For $1 \le x < 2$: $\{X \le x\} = \{(T,T), (H,T), (T,H)\} \in \mathcal{A}$
-    \item For $x \ge 2$: $\{X \le x\} = \Omega \in \mathcal{A}$ %[cite: 257]
+    \item For $x \ge 2$: $\{X \le x\} = \Omega \in \mathcal{A}$
 \end{itemize}
 \end{example}
 
-\begin{remark}{Finite Sample Spaces}{} %[cite: 257]
-If $\text{Card}(\Omega) < \infty$ and $\mathcal{A} = \mathcal{P}(\Omega)$, then any function $X: \Omega \to J \subset \mathbb{R}$ is automatically a random variable. %[cite: 257]
+\begin{remark}{Finite Sample Spaces}{}
+If $\text{Card}(\Omega) < \infty$ and $\mathcal{A} = \mathcal{P}(\Omega)$, then any function $X: \Omega \to J \subset \mathbb{R}$ is automatically a random variable.
 \end{remark}
 
-\begin{definition}{Cumulative Distribution Function (c.d.f.)}{}[cite: 258]
+\begin{definition}{Cumulative Distribution Function (c.d.f.)}{}
 Let $X$ be a random variable on $(\Omega, \mathcal{A}, \mathbb{P})$. The \textbf{cumulative distribution function} $F_X$ is defined for any $x \in \mathbb{R}$ by:
-\[ F_X(x) = \mathbb{P}(X \le x) = \mathbb{P}(\{\omega \in \Omega : X(\omega) \le x\}). \] %[cite: 258]
+\[ F_X(x) = \mathbb{P}(X \le x) = \mathbb{P}(\{\omega \in \Omega : X(\omega) \le x\}). \]
 \end{definition}
 
-\begin{proposition}{Properties of the c.d.f.}{}[cite: 258, 259]
+\begin{proposition}{Properties of the c.d.f.}{}
 Let $F_X$ be the c.d.f. of a random variable $X$ on $(\Omega, \mathcal{A}, \mathbb{P})$. Then:
 \begin{itemize}
     \item $F_X$ is non-decreasing, right-continuous, with $\lim_{x \to -\infty} F_X(x) = 0$ and $\lim_{x \to +\infty} F_X(x) = 1$.
     \item For any $-\infty \le a < b \le +\infty$, $\mathbb{P}(a < X \le b) = F_X(b) - F_X(a)$.
     \item \textbf{Discrete case:} $F_X$ is a step function with a countable number of jumps. If $X$ takes values $(x_i)_{i \in I}$ ($I \subset \mathbb{N}$), then $\sum_{i \in I} \mathbb{P}(X = x_i) = 1$, and for any $B \in \mathcal{B}(\mathbb{R})$, $\mathbb{P}(X \in B) = \sum_{i \in I} \mathbbm{1}_{x_i \in B} \mathbb{P}(X = x_i)$.
-    \item \textbf{Continuous case:} $F_X(x) = \int_{-\infty}^x f_X(t)dt$ for all $x \in \mathbb{R}$ if and only if $X$ is an absolutely continuous random variable with density $f_X \ge 0$. In this case, $F_X$ is continuous on $\mathbb{R}$, differentiable everywhere except possibly at a countable set of points with $F_X' = f_X$, $\int_{-\infty}^{+\infty} f_X(t)dt = 1$, $\mathbb{P}(X \in B) = \int_B f_X(t)dt$ for $B \in \mathcal{B}(\mathbb{R})$, and $\mathbb{P}(X = x) = 0$ for all $x \in \mathbb{R}$. %[cite: 258, 259]
+    \item \textbf{Continuous case:} $F_X(x) = \int_{-\infty}^x f_X(t)dt$ for all $x \in \mathbb{R}$ if and only if $X$ is an absolutely continuous random variable with density $f_X \ge 0$. In this case, $F_X$ is continuous on $\mathbb{R}$, differentiable everywhere except possibly at a countable set of points with $F_X' = f_X$, $\int_{-\infty}^{+\infty} f_X(t)dt = 1$, $\mathbb{P}(X \in B) = \int_B f_X(t)dt$ for $B \in \mathcal{B}(\mathbb{R})$, and $\mathbb{P}(X = x) = 0$ for all $x \in \mathbb{R}$.
 \end{itemize}
 \end{proposition}
 
-\begin{proof}[Proof of $\mathbb{P}(a < X \le b) = F_X(b) - F_X(a)$] %[cite: 259]
+\begin{proof}[Proof of $\mathbb{P}(a < X \le b) = F_X(b) - F_X(a)$]
 For $a < b$, the event $\{X \le b\}$ can be written as the disjoint union $\{X \le a\} \sqcup \{a < X \le b\}$. By finite additivity of the probability measure $\mathbb{P}$:
 \[ \mathbb{P}(X \le b) = \mathbb{P}(X \le a) + \mathbb{P}(a < X \le b) \implies \mathbb{P}(a < X \le b) = F_X(b) - F_X(a). \]
 \end{proof}
 
-\subsection{Characteristic Constants and Quantiles} %[cite: 260, 261, 262]
+\subsection{Characteristic Constants and Quantiles}
 
-\begin{proposition}{Expectation and Transfer Theorem (LOTUS)}{}[cite: 260]
+\begin{proposition}{Expectation and Transfer Theorem (LOTUS)}{}
 Let $g: \mathbb{R} \to \mathbb{R}$ be a piecewise continuous function.
 \begin{itemize}
     \item \textbf{Discrete case:} If $X$ takes values $(x_i)_{i \in I}$ ($I \subset \mathbb{N}$) and $\mathbb{E}[|X|] = \sum_{i \in I} |x_i| \mathbb{P}(X = x_i) < \infty$, then $\mathbb{E}[X] = \sum_{i \in I} x_i \mathbb{P}(X = x_i)$. Moreover, if $\mathbb{E}[|g(X)|] = \sum_{i \in I} |g(x_i)| \mathbb{P}(X = x_i) < \infty$, then $\mathbb{E}[g(X)] = \sum_{i \in I} g(x_i) \mathbb{P}(X = x_i)$.
-    \item \textbf{Continuous case:} If $X$ has density $f_X$ and $\mathbb{E}[|X|] = \int_{-\infty}^{+\infty} |t| f_X(t)dt < \infty$, then $\mathbb{E}[X] = \int_{-\infty}^{+\infty} t f_X(t)dt$. Moreover, $g(X)$ is a random variable, and if $\mathbb{E}[|g(X)|] = \int_{-\infty}^{+\infty} |g(t)| f_X(t)dt < \infty$, then $\mathbb{E}[g(X)] = \int_{-\infty}^{+\infty} g(t) f_X(t)dt$. %[cite: 260]
+    \item \textbf{Continuous case:} If $X$ has density $f_X$ and $\mathbb{E}[|X|] = \int_{-\infty}^{+\infty} |t| f_X(t)dt < \infty$, then $\mathbb{E}[X] = \int_{-\infty}^{+\infty} t f_X(t)dt$. Moreover, $g(X)$ is a random variable, and if $\mathbb{E}[|g(X)|] = \int_{-\infty}^{+\infty} |g(t)| f_X(t)dt < \infty$, then $\mathbb{E}[g(X)] = \int_{-\infty}^{+\infty} g(t) f_X(t)dt$.
 \end{itemize}
 \end{proposition}
 
-\begin{proposition}{Moments and Jensen's Inequality}{}[cite: 261]
+\begin{proposition}{Moments and Jensen's Inequality}{}
 \begin{itemize}
     \item \textbf{Monotonicity:} If $X$ and $Y$ are two integrable random variables such that $X \le Y$, then $\mathbb{E}[X] \le \mathbb{E}[Y]$.
     \item \textbf{Variance and Standard Deviation:} If $\mathbb{E}[X^2] < \infty$, then $\mathbb{E}[|X|] < \infty$ and the variance is defined by $\text{var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \mathbb{E}[(X - \mathbb{E}[X])^2]$. The standard deviation is $\sigma(X) = \sqrt{\text{var}(X)}$.
@@ -1489,20 +1489,20 @@ Since $|x| \le 1 + x^2$ for all $x \in \mathbb{R}$, monotonicity and linearity o
 \[ \text{var}(X) = \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2 - 2X\mathbb{E}[X] + (\mathbb{E}[X])^2] = \mathbb{E}[X^2] - 2(\mathbb{E}[X])^2 + (\mathbb{E}[X])^2 = \mathbb{E}[X^2] - (\mathbb{E}[X])^2. \]
 \end{proof}
 
-\begin{definition}{Theoretical Quantile of Order $p$}{}[cite: 262]
+\begin{definition}{Theoretical Quantile of Order $p$}{}
 If $X$ is a random variable on $(\Omega, \mathcal{A}, \mathbb{P})$ and $0 < p < 1$, the \textbf{quantile of order $p$} of $X$ is defined by:
 \[ q_X(p) = \inf \{ y \in \mathbb{R} : F_X(y) \ge p \}. \]
-In the particular case $p = 1/2$, $q_X(1/2)$ is called the \textbf{(theoretical) median} of $X$. %[cite: 262]
+In the particular case $p = 1/2$, $q_X(1/2)$ is called the \textbf{(theoretical) median} of $X$.
 \end{definition}
 
-\begin{proposition}{Quantiles of Continuous Random Variables}{}[cite: 262]
-If $X$ is a continuous random variable whose c.d.f. restriction $\tilde{F}_X: x \in X(\Omega) \mapsto F_X(x)$ is strictly increasing, then $q_X(p) = \tilde{F}_X^{-1}(p)$. %[cite: 262]
+\begin{proposition}{Quantiles of Continuous Random Variables}{}
+If $X$ is a continuous random variable whose c.d.f. restriction $\tilde{F}_X: x \in X(\Omega) \mapsto F_X(x)$ is strictly increasing, then $q_X(p) = \tilde{F}_X^{-1}(p)$.
 \end{proposition}
 
-\begin{example}{Median vs. Expectation of an Exponential Distribution}{}[cite: 262]
+\begin{example}{Median vs. Expectation of an Exponential Distribution}{}
 Let $X \sim \mathcal{E}(\lambda)$ with $\lambda > 0$. Its c.d.f. is $F_X(x) = (1 - e^{-\lambda x}) \mathbbm{1}_{x \ge 0}$. Solving $F_X(q_X(1/2)) = 1/2$:
 \[ 1 - e^{-\lambda q_X(1/2)} = \frac{1}{2} \iff e^{-\lambda q_X(1/2)} = \frac{1}{2} \iff q_X(1/2) = \frac{\ln(2)}{\lambda}. \]
-Note that the theoretical median $q_X(1/2) = \frac{\ln(2)}{\lambda}$ differs from the expectation $\mathbb{E}[X] = \frac{1}{\lambda}$. %[cite: 262]
+Note that the theoretical median $q_X(1/2) = \frac{\ln(2)}{\lambda}$ differs from the expectation $\mathbb{E}[X] = \frac{1}{\lambda}$.
 \end{example}
 
 \end{document}
