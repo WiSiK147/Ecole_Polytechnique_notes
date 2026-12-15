@@ -1919,6 +1919,36 @@ In particular, $d^2 f_w$ is a symmetric bilinear form on $\R^d$, since for all $
 d^2 f_w(h, k) = h^T H(f)_w k = \big(h^T H(f)_w k\big)^T = k^T H(f)_w^T h = k^T H(f)_w h = d^2 f_w(k, h).
 \]
 \end{proposition}
+\begin{proof}
+Let $J: \R^d \xrightarrow{\sim} \mathcal{L}(\R^d, \R)$ be the canonical linear isomorphism defined by $J(v)(k) = \inner{v}{k}$ for all $v, k \in \R^d$. As noted in Remark \ref{rem:c2_grad_rem}, because $f$ is differentiable on $\Omega$, we have
+\[
+df = J \circ \nabla f,
+\]
+where $\nabla f = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_d}\right): \Omega \to \R^d$. Since $J$ is continuous and linear, it is $C^\infty$ on $\R^d$ with $dJ_v = J$ for every $v \in \R^d$. Moreover, since $f \in C^2(\Omega, \R)$, $df$ is $C^1$ on $\Omega$, and hence $\nabla f = J^{-1} \circ df$ is also $C^1$ (in particular, differentiable) on $\Omega$.
+
+Applying the chain rule to $df = J \circ \nabla f$ at $w \in \Omega$ yields
+\[
+d(df)_w = dJ_{\nabla f(w)} \circ d(\nabla f)_w = J \circ d(\nabla f)_w.
+\]
+Consequently, for all column vectors $h, k \in \R^d$:
+\[
+d^2 f_w(h, k) = d(df)_w(h)(k) = J\big(d(\nabla f)_w(h)\big)(k) = \inner{d(\nabla f)_w(h)}{k}.
+\]
+By Proposition \ref{prop:jacobian_matrix_rep}, $d(\nabla f)_w(h) = \operatorname{Jac}(\nabla f)_w \, h$. The $(i, j)$-th entry of $\operatorname{Jac}(\nabla f)_w$ is $\frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)(w) = \frac{\partial^2 f}{\partial x_j \partial x_i}(w)$, so $\operatorname{Jac}(\nabla f)_w = H(f)_w^T$. Since $f \in C^2(\Omega, \R)$, Corollary \ref{cor:hessian_sym_cor} gives $H(f)_w^T = H(f)_w$, and therefore $\operatorname{Jac}(\nabla f)_w = H(f)_w$. Substituting this into the inner product gives
+\[
+d^2 f_w(h, k) = \inner{H(f)_w h}{k} = k^T H(f)_w h.
+\]
+Because $k^T H(f)_w h$ is a $1 \times 1$ matrix and $H(f)_w$ is symmetric, taking its transpose yields
+\[
+d^2 f_w(h, k) = k^T H(f)_w h = \big(k^T H(f)_w h\big)^T = h^T H(f)_w^T k = h^T H(f)_w k = \inner{h}{H(f)_w k} = d^2 f_w(k, h),
+\]
+which proves both item 2 and the symmetry of the bilinear form $d^2 f_w$. Finally, evaluating at the canonical basis vectors $h = e_i$ and $k = e_j$ gives
+\[
+d^2 f_w(e_i, e_j) = e_i^T H(f)_w e_j = \big(H(f)_w\big)_{i, j} = \frac{\partial^2 f}{\partial x_i \partial x_j}(w),
+\]
+proving item 1.
+\end{proof}
+
 
 \begin{corollary}{Coordinate Expansion of the Second-Order Formula in $\R^d$}{taylor_young_rd_cor}
 Let $\Omega \subset \R^d$ be open, $f \in C^2(\Omega, \R)$, and $w \in \Omega$. For $h = (h_1, \dots, h_d)^T \in \R^d$ small enough so that $[w, w + h] \subset \Omega$ (as $h \to 0_{\R^d}$), we have:
@@ -1928,5 +1958,151 @@ f(w + h) &= f(w) + df_w(h) + \frac{1}{2} d^2 f_w(h, h) + o_0\big(\|h\|^2\big) \\
 &= f(w) + \sum_{i=1}^d \frac{\partial f}{\partial x_i}(w) h_i + \frac{1}{2} \sum_{i=1}^d \frac{\partial^2 f}{\partial x_i^2}(w) h_i^2 + \sum_{1 \le i < j \le d} \frac{\partial^2 f}{\partial x_i \partial x_j}(w) h_i h_j + o_0\big(\|h\|^2\big).
 \end{align*}
 \end{corollary}
+
+% ── Lecture 11 ──────────────────────────────────────────────
+\section{Lecture 11: Extrema}
+Let $E = \R^d$ be equipped with its canonical basis $(e_1, \dots, e_d)$ and canonical coordinates $(x_1, \dots, x_d)$, let $\Omega \subset \R^d$ be a non-empty open subset, and let $f: \Omega \to \R$ be a numerical function.
+
+\subsection{Local Extrema, Critical Points, and Gradient Direction}
+\begin{definition}{Local Extremizers and Extrema}{local_extrema_def}
+Let $w_0 \in \Omega$.
+\begin{itemize}
+    \item We say that $w_0$ is a \textbf{local maximizer} (resp. \textbf{local minimizer}) of $f$ if there exists an open neighborhood $U \subset \Omega$ of $w_0$ such that for all $w \in U$, $f(w) \le f(w_0)$, i.e., $f(w_0) = \max_{w \in U} f(w)$ (resp. $f(w) \ge f(w_0)$, i.e., $f(w_0) = \min_{w \in U} f(w)$). In this case, $f(w_0)$ is called a \textbf{local maximum} (resp. \textbf{local minimum}) of $f$.
+    \item We say that $w_0$ is a \textbf{strict local maximizer} (resp. \textbf{strict local minimizer}) of $f$ if there exists an open neighborhood $U \subset \Omega$ of $w_0$ such that for all $w \in U \setminus \{w_0\}$, $f(w) < f(w_0)$ (resp. $f(w) > f(w_0)$).
+    \item More generally, $w_0$ is called a \textbf{(strict) local extremizer} of $f$ if it is either a (strict) local maximizer or a (strict) local minimizer.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}{Fermat's Theorem (First-Order Necessary Condition)}{fermat_thm}
+Let $\Omega \subset E$ be open and $f: \Omega \to \R$ be differentiable at $w_0 \in \Omega$ (for instance, $f \in C^1(\Omega, \R)$). If $w_0$ is a local extremizer of $f$, then
+\[
+df_{w_0} = 0_{\mathcal{L}(E, \R)}.
+\]
+In particular, when $E = \R^d$, $\nabla f(w_0) = 0_{\R^d}$, i.e., $\frac{\partial f}{\partial x_i}(w_0) = 0$ for all $i \in \{1, \dots, d\}$.
+\end{proposition}
+\begin{proof}
+Assume without loss of generality that $w_0$ is a local minimizer of $f$ (if $w_0$ is a local maximizer of $f$, apply the argument to $-f$). Then there exists an open neighborhood $U \subset \Omega$ of $w_0$ such that $f(w) \ge f(w_0)$ for all $w \in U$.
+
+Fix an arbitrary direction $e \in E \setminus \{0_E\}$. Since $U$ is open and $w_0 \in U$, there exists $\eps > 0$ such that $w_0 + t e \in U$ for all $t \in (-\eps, \eps)$. Because $f$ is differentiable at $w_0$, Proposition \ref{prop:diff_dir_partial} ensures that $f$ admits a directional derivative along $e$ at $w_0$ equal to $df_{w_0}(e)$:
+\[
+df_{w_0}(e) = \lim_{t \to 0} \frac{f(w_0 + t e) - f(w_0)}{t}.
+\]
+\begin{itemize}
+    \item For $t \in (0, \eps)$, we have $f(w_0 + t e) - f(w_0) \ge 0$ and $t > 0$, so $\frac{f(w_0 + t e) - f(w_0)}{t} \ge 0$. Taking the right-hand limit as $t \to 0^+$ yields $df_{w_0}(e) \ge 0$.
+    \item For $t \in (-\eps, 0)$, we have $f(w_0 + t e) - f(w_0) \ge 0$ and $t < 0$, so $\frac{f(w_0 + t e) - f(w_0)}{t} \le 0$. Taking the left-hand limit as $t \to 0^-$ yields $df_{w_0}(e) \le 0$.
+\end{itemize}
+Hence $df_{w_0}(e) = 0$. Since $e \in E \setminus \{0_E\}$ was arbitrary (and $df_{w_0}(0_E) = 0$), we obtain $df_{w_0} = 0_{\mathcal{L}(E, \R)}$.
+\end{proof}
+
+\begin{definition}{Critical Point and Critical Value}{critical_point_def}
+Let $f: \Omega \to \R$ and $w_0 \in \Omega$. We say that $w_0$ is a \textbf{critical point} of $f$ if $f$ is differentiable at $w_0$ and $df_{w_0} = 0_{\mathcal{L}(E, \R)}$ (equivalently, $\nabla f(w_0) = 0_{\R^d}$ when $E = \R^d$). In this case, $f(w_0) \in \R$ is called the associated \textbf{critical value} (or \textbf{singular value}).
+\end{definition}
+
+\begin{proposition}{Geometric Interpretation of the Gradient}{gradient_steepest_ascent}
+Equip $E = \R^d$ with the Euclidean norm $\|\cdot\|_2$ and Euclidean inner product $\inner{\cdot}{\cdot}$. Let $f \in C^1(\Omega, \R)$ (or differentiable at $w_0 \in \Omega$) with $df_{w_0} \neq 0$, i.e., $\nabla f(w_0) \neq 0_{\R^d}$. Then the vector $\nabla f(w_0)$ points in the direction of \textbf{maximal increase} (steepest ascent) of $f$ at $w_0$, and the maximal directional derivative is $\|\nabla f(w_0)\|_2$.
+\end{proposition}
+\begin{proof}
+For any unit vector $e \in \R^d$ ($\|e\|_2 = 1$) and $t > 0$ small enough so that $w_0 + t e \in \Omega$, differentiability of $f$ at $w_0$ gives:
+\[
+f(w_0 + t e) - f(w_0) = t \, df_{w_0}(e) + o_0(t) = t \inner{\nabla f(w_0)}{e} + o_0(t).
+\]
+By the Cauchy--Schwarz inequality, for every unit vector $e \in \R^d$:
+\[
+\partial_e f(w_0) = \inner{\nabla f(w_0)}{e} \le \big|\inner{\nabla f(w_0)}{e}\big| \le \|\nabla f(w_0)\|_2 \|e\|_2 = \|\nabla f(w_0)\|_2,
+\]
+with equality $\inner{\nabla f(w_0)}{e} = \|\nabla f(w_0)\|_2$ if and only if $e$ is positively collinear with $\nabla f(w_0)$, namely
+\[
+e = \frac{\nabla f(w_0)}{\|\nabla f(w_0)\|_2}.
+\]
+Thus, among all unit directions $e$, the rate of increase $\partial_e f(w_0)$ is uniquely maximized along $\nabla f(w_0)$ with value $\|\nabla f(w_0)\|_2$.
+\end{proof}
+
+\subsection{Second-Order Conditions at a Critical Point}
+Suppose now that $f \in C^2(\Omega, \R)$ and $w_0 \in \Omega$ is a critical point of $f$ ($df_{w_0} = 0$). By Corollary \ref{cor:taylor_young_rd_cor}, as $h = (h_1, \dots, h_d)^T \to 0_{\R^d}$:
+\begin{align*}
+f(w_0 + h) - f(w_0) &= \frac{1}{2} d^2 f_{w_0}(h, h) + o_0\big(\|h\|_2^2\big) = \frac{1}{2} \inner{h}{H(f)_{w_0} h} + o_0\big(\|h\|_2^2\big) \\
+&= \frac{1}{2} \sum_{i=1}^d \frac{\partial^2 f}{\partial x_i^2}(w_0) h_i^2 + \sum_{1 \le i < j \le d} \frac{\partial^2 f}{\partial x_i \partial x_j}(w_0) h_i h_j + o_0\big(\|h\|_2^2\big).
+\end{align*}
+Recall that a real symmetric matrix $A \in S_d(\R)$ is \textbf{positive definite} (denoted $A > 0$) if $\inner{h}{A h} = h^T A h > 0$ for all $h \in \R^d \setminus \{0\}$, and \textbf{negative definite} (denoted $A < 0$) if $-A > 0$, i.e., $\inner{h}{A h} < 0$ for all $h \in \R^d \setminus \{0\}$.
+
+\begin{lemma}{Coercivity of Positive Definite Quadratic Forms}{pos_def_coercive}
+Let $A \in S_d(\R)$ be symmetric positive definite ($A > 0$), and define $Q: \R^d \to \R$ by $Q(h) = \frac{1}{2} \inner{h}{A h}$. Then there exists $\alpha > 0$ such that for all $h \in \R^d$:
+\[
+Q(h) \ge \alpha \|h\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+Consider the Euclidean unit sphere $S = \{u \in \R^d \mid \|u\|_2 = 1\} = \|\cdot\|_2^{-1}(\{1\})$. Because $\|\cdot\|_2$ is continuous and $\{1\}$ is closed in $\R$, $S$ is closed in $\R^d$; moreover, $S$ is bounded. Since $\dim \R^d = d < +\infty$, $S$ is compact.
+
+Since $Q: \R^d \to \R$ is a polynomial function, it is continuous on $S$. As $S$ is non-empty and compact, $Q$ attains its minimum on $S$: there exists $u_* \in S$ such that
+\[
+\alpha := \min_{u \in S} Q(u) = Q(u_*).
+\]
+Because $u_* \in S$, we have $u_* \neq 0_{\R^d}$, and since $A > 0$, it follows that $\alpha = \frac{1}{2} \inner{u_*}{A u_*} > 0$.
+
+Now let $h \in \R^d$. If $h = 0_{\R^d}$, then $Q(0) = 0 = \alpha \|0\|_2^2$. If $h \neq 0_{\R^d}$, then $\frac{h}{\|h\|_2} \in S$, so by quadratic homogeneity of $Q$:
+\[
+Q(h) = \|h\|_2^2 \, Q\!\left(\frac{h}{\|h\|_2}\right) \ge \alpha \|h\|_2^2.
+\]
+\end{proof}
+
+\begin{proposition}{Second-Order Sufficient Condition for Local Extrema}{second_order_suff}
+Let $\Omega \subset \R^d$ be open, $f \in C^2(\Omega, \R)$, and let $w_0 \in \Omega$ be a critical point of $f$ ($df_{w_0} = 0$).
+\begin{enumerate}
+    \item If $H(f)_{w_0} > 0$ (i.e., $H(f)_{w_0}$ is positive definite), then $w_0$ is a \textbf{strict local minimizer} of $f$.
+    \item If $H(f)_{w_0} < 0$ (i.e., $H(f)_{w_0}$ is negative definite), then $w_0$ is a \textbf{strict local maximizer} of $f$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{(1)} Assume $H(f)_{w_0} > 0$. Set $Q(h) = \frac{1}{2} d^2 f_{w_0}(h, h) = \frac{1}{2} \inner{h}{H(f)_{w_0} h}$. By the second-order Taylor--Young formula at $w_0$,
+\[
+f(w_0 + h) - f(w_0) = Q(h) + r(h),
+\]
+where $r(h) = o_0\big(\|h\|_2^2\big)$ as $h \to 0$. By Lemma \ref{lem:pos_def_coercive} applied to $A = H(f)_{w_0} > 0$, there exists $\alpha > 0$ such that $Q(h) \ge \alpha \|h\|_2^2$ for all $h \in \R^d$.
+
+Applying the definition of $r(h) = o_0\big(\|h\|_2^2\big)$ with $\eps = \frac{\alpha}{2} > 0$, there exists $\delta > 0$ such that $B_2(w_0, \delta) \subset \Omega$ and $|r(h)| \le \frac{\alpha}{2} \|h\|_2^2$ for all $h \in B_2(0, \delta)$. Therefore, for every $h \in B_2(0, \delta) \setminus \{0\}$:
+\[
+f(w_0 + h) - f(w_0) = Q(h) + r(h) \ge \alpha \|h\|_2^2 - \frac{\alpha}{2} \|h\|_2^2 = \frac{\alpha}{2} \|h\|_2^2 > 0.
+\]
+Hence $f(w) > f(w_0)$ for all $w \in B_2(w_0, \delta) \setminus \{w_0\}$, so $w_0$ is a strict local minimizer of $f$.
+
+\textbf{(2)} If $H(f)_{w_0} < 0$, then $-f \in C^2(\Omega, \R)$ has $w_0$ as a critical point with $H(-f)_{w_0} = -H(f)_{w_0} > 0$. By part (1), $w_0$ is a strict local minimizer of $-f$, and therefore a strict local maximizer of $f$.
+\end{proof}
+
+\subsection{The Two-Dimensional Case ($d = 2$) and Saddle Points}
+\begin{definition}{Saddle Point in $\R^2$}{saddle_point_def}
+Let $\Omega \subset \R^2$ be open, $f: \Omega \to \R$, and $w_0 \in \Omega$. We say that $w_0$ is a \textbf{saddle point} of $f$ if there exists a basis $(u, v)$ of $\R^2$ such that:
+\begin{itemize}
+    \item the single-variable function $t \mapsto f(w_0 + t u)$ has a strict local minimum at $t = 0$, and
+    \item the single-variable function $t \mapsto f(w_0 + t v)$ has a strict local maximum at $t = 0$.
+\end{itemize}
+In particular, a saddle point cannot be a local extremizer of $f$.
+\end{definition}
+
+For $f \in C^2(\Omega, \R)$ with $\Omega \subset \R^2$ and $w_0 \in \Omega$, the Hessian $H(f)_{w_0} \in M_2(\R)$ is real symmetric, so by the spectral theorem it is diagonalizable in an orthonormal basis of eigenvectors with real eigenvalues $\lambda_1, \lambda_2 \in \R$. In particular:
+\[
+\det\big(H(f)_{w_0}\big) = \lambda_1 \lambda_2 \qquad \text{and} \qquad \operatorname{tr}\big(H(f)_{w_0}\big) = \frac{\partial^2 f}{\partial x_1^2}(w_0) + \frac{\partial^2 f}{\partial x_2^2}(w_0) = \lambda_1 + \lambda_2.
+\]
+
+\begin{proposition}{Second-Derivative Test in Dimension $d = 2$}{second_deriv_test_r2}
+Let $\Omega \subset \R^2$ be open, $f \in C^2(\Omega, \R)$, and let $w_0 \in \Omega$ be a critical point of $f$ ($df_{w_0} = 0$).
+\begin{enumerate}
+    \item If $\det\big(H(f)_{w_0}\big) < 0$, then $w_0$ is a \textbf{saddle point} of $f$.
+    \item If $\det\big(H(f)_{w_0}\big) > 0$:
+    \begin{itemize}
+        \item if $\frac{\partial^2 f}{\partial x_1^2}(w_0) > 0$ (equivalently, $\operatorname{tr}\big(H(f)_{w_0}\big) > 0$), then $w_0$ is a \textbf{strict local minimizer} of $f$;
+        \item if $\frac{\partial^2 f}{\partial x_1^2}(w_0) < 0$ (equivalently, $\operatorname{tr}\big(H(f)_{w_0}\big) < 0$), then $w_0$ is a \textbf{strict local maximizer} of $f$.
+    \end{itemize}
+    \item If $\det\big(H(f)_{w_0}\big) = 0$, the second-order test is \textbf{inconclusive}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $(u, v)$ be an orthonormal basis of eigenvectors of $H(f)_{w_0}$ associated with real eigenvalues $\lambda_1, \lambda_2 \in \R$.
+\begin{enumerate}
+    \item If $\det\big(H(f)_{w_0}\big) = \lambda_1 \lambda_2 < 0$, then $\lambda_1$ and $\lambda_2$ have opposite signs; up to relabeling, assume $\lambda_1 > 0$ and $\lambda_2 < 0$. Setting $\varphi_u(t) = f(w_0 + t u)$ and $\varphi_v(t) = f(w_0 + t v)$, we have $\varphi_u'(0) = df_{w_0}(u) = 0$ and $\varphi_u''(0) = d^2 f_{w_0}(u, u) = \inner{u}{H(f)_{w_0} u} = \lambda_1 > 0$, so $\varphi_u$ has a strict local minimum at $t = 0$. Similarly, $\varphi_v'(0) = 0$ and $\varphi_v''(0) = \lambda_2 < 0$, so $\varphi_v$ has a strict local maximum at $t = 0$. Since $(u, v)$ is a basis of $\R^2$, $w_0$ is a saddle point.
+    \item If $\det\big(H(f)_{w_0}\big) = \lambda_1 \lambda_2 > 0$, then $\lambda_1$ and $\lambda_2$ are non-zero and share the same sign. Moreover, $\frac{\partial^2 f}{\partial x_1^2}(w_0) = e_1^T H(f)_{w_0} e_1 \neq 0$ (as $\det(H(f)_{w_0}) = \frac{\partial^2 f}{\partial x_1^2}(w_0)\frac{\partial^2 f}{\partial x_2^2}(w_0) - \big(\frac{\partial^2 f}{\partial x_1 \partial x_2}(w_0)\big)^2 > 0$) has that same sign. If $\frac{\partial^2 f}{\partial x_1^2}(w_0) > 0$, then $\lambda_1, \lambda_2 > 0$, so $H(f)_{w_0} > 0$ and $w_0$ is a strict local minimizer by Proposition \ref{prop:second_order_suff}. If $\frac{\partial^2 f}{\partial x_1^2}(w_0) < 0$, then $\lambda_1, \lambda_2 < 0$, so $H(f)_{w_0} < 0$ and $w_0$ is a strict local maximizer.
+    \item When $\det\big(H(f)_{w_0}\big) = 0$, the functions $(x, y) \mapsto x^2 + y^4$, $(x, y) \mapsto -x^2 - y^4$, and $(x, y) \mapsto x^2 + y^3$ all have $(0, 0)$ as a critical point with degenerate Hessian, yet $(0, 0)$ is respectively a strict local minimizer, a strict local maximizer, and neither.
+\end{enumerate}
+\end{proof}
 
 \end{document}
