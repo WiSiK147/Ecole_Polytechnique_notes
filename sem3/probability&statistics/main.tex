@@ -1505,4 +1505,223 @@ Let $X \sim \mathcal{E}(\lambda)$ with $\lambda > 0$. Its c.d.f. is $F_X(x) = (1
 Note that the theoretical median $q_X(1/2) = \frac{\ln(2)}{\lambda}$ differs from the expectation $\mathbb{E}[X] = \frac{1}{\lambda}$.
 \end{example}
 
+% ============================================================
+%  ADDITIONAL TOPICS: GENERATING & CHARACTERISTIC FUNCTIONS,
+%  INDEPENDENCE, USUAL DISTRIBUTIONS, AND LIMIT THEOREMS
+% ============================================================
+
+\subsection{Generating and Characteristic Functions}
+
+\begin{definition}{Probability-Generating Function (p.g.f.)}{}
+Let $X$ be a non-negative integer-valued random variable on $(\Omega, \mathcal{A}, \mathbb{P})$. Its \textbf{probability-generating function} is defined for $z \in [-1, 1]$ by:
+\[ g_X(z) = \mathbb{E}[z^X] = \sum_{k=0}^{\infty} \mathbb{P}(X = k) z^k. \]
+As a power series, $g_X$ has radius of convergence $R \ge 1$.
+\end{definition}
+
+\begin{proposition}{Properties of the Probability-Generating Function}{}
+\begin{enumerate}
+    \item $g_X$ is of class $\mathcal{C}^\infty((-1,1))$, and for every $k \in \mathbb{N}$ and $|z| < 1$:
+    \[ g_X^{(k)}(z) = \sum_{j=k}^{\infty} \mathbb{P}(X = j) j(j-1)\cdots(j-k+1) z^{j-k} = \sum_{\ell=0}^{\infty} \mathbb{P}(X = \ell + k) \frac{(\ell+k)!}{\ell!} z^\ell, \]
+    so in particular $\mathbb{P}(X = k) = \frac{g_X^{(k)}(0)}{k!}$.
+    \item If $\mathbb{E}[|X|] < \infty$, then $\sum_{j=1}^{\infty} j \mathbb{P}(X = j)$ converges normally on $[-1,1]$ and $g_X'(1^-) = \mathbb{E}[X]$ (often written $g_X'(1) = \mathbb{E}[X]$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof]
+(1) Since $\sum_{k=0}^\infty \mathbb{P}(X=k) z^k$ is a power series with radius of convergence $R \ge 1$, it is $\mathcal{C}^\infty$ on $(-1,1)$ and may be differentiated term-by-term on $(-1,1)$. Re-indexing with $\ell = j - k$ gives the second sum, and setting $z = 0$ leaves only $\ell = 0$, yielding $\mathbb{P}(X = k) = g_X^{(k)}(0)/k!$.
+
+(2) For $|z| \le 1$, $|j \mathbb{P}(X=j) z^{j-1}| \le j \mathbb{P}(X=j)$, which is summable because $\mathbb{E}[|X|] = \sum_{j=1}^\infty j \mathbb{P}(X=j) < \infty$. Thus the series for $g_X'$ converges normally on $[-1,1]$, and by Abel's theorem / continuity up to the boundary, $\lim_{z \uparrow 1} g_X'(z) = \sum_{j=1}^\infty j \mathbb{P}(X=j) = \mathbb{E}[X]$.
+\end{proof}
+
+\begin{example}{P.g.f. of a Poisson Distribution}{}
+If $X \sim \mathrm{Poi}(\lambda)$ with $\lambda > 0$, then for all $z \in \mathbb{R}$:
+\[ g_X(z) = \sum_{k=0}^{\infty} e^{-\lambda}\frac{\lambda^k}{k!} z^k = e^{-\lambda} \sum_{k=0}^{\infty} \frac{(\lambda z)^k}{k!} = e^{\lambda(z-1)}. \]
+\end{example}
+
+\begin{definition}{Characteristic Function}{}
+Let $X$ be a real-valued random variable on $(\Omega, \mathcal{A}, \mathbb{P})$. Its \textbf{characteristic function} is defined for all $u \in \mathbb{R}$ by:
+\[ \phi_X(u) = \mathbb{E}[e^{i u X}] = \mathbb{E}[\cos(u X)] + i\,\mathbb{E}[\sin(u X)]. \]
+\end{definition}
+
+\begin{theorem}{Existence, Uniqueness, and Inversion of Characteristic Functions}{}
+\begin{enumerate}
+    \item $\phi_X$ is well-defined and continuous on $\mathbb{R}$ (since $|e^{i u X}| = 1 \le 1$, by dominated convergence).
+    \item Two random variables $X$ and $Y$ have the same probability distribution if and only if $\phi_X = \phi_Y$ on $\mathbb{R}$.
+    \item For any interval $[a,b]$ with $\mathbb{P}(X \in \{a,b\}) = 0$, Lévy's inversion formula gives:
+    \[ \mathbb{P}(X \in [a,b]) = \lim_{T \to +\infty} \frac{1}{2\pi} \int_{-T}^{T} \frac{e^{-i t a} - e^{-i t b}}{i t}\, \phi_X(t)\, dt. \]
+    \item If $X$ is a non-negative integer-valued random variable, then $\phi_X(u) = g_X(e^{i u})$ for all $u \in \mathbb{R}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}{Differentiability and Moments via Characteristic Function}{}
+If $X$ satisfies $\mathbb{E}[|X|^k] < \infty$ for some integer $k \ge 1$, then $\phi_X \in \mathcal{C}^k(\mathbb{R})$ and:
+\[ \phi_X^{(k)}(u) = i^k \mathbb{E}\!\left[X^k e^{i u X}\right], \quad \forall u \in \mathbb{R}. \]
+In particular, when $\mathbb{E}[X^2] < \infty$, $\phi_X'(0) = i\,\mathbb{E}[X]$ and $\phi_X''(0) = -\mathbb{E}[X^2]$.
+\end{proposition}
+
+\begin{proof}[Proof]
+For $k=1$, fix $u \in \mathbb{R}$ and $h \neq 0$. Note that $\frac{e^{i u (X+h)} - e^{i u X}}{h} = e^{i u X} \frac{e^{i h X} - 1}{h}$. For every $x \in \mathbb{R}$, $\frac{e^{i h x} - 1}{h} \to i x$ as $h \to 0$. Moreover, using $|e^{i \theta} - 1| \le |\theta|$ for $\theta \in \mathbb{R}$, we have:
+\[ \left| e^{i u X} \frac{e^{i h X} - 1}{h} \right| = \left| \frac{e^{i h X} - 1}{h} \right| \le |X|. \]
+Since $\mathbb{E}[|X|] < \infty$, the Dominated Convergence Theorem gives $\phi_X'(u) = \lim_{h \to 0} \frac{\phi_X(u+h) - \phi_X(u)}{h} = i\,\mathbb{E}[X e^{i u X}]$. The general case $k \ge 2$ follows by induction using $|e^{i h X} - 1| \le |h X|$ and $\mathbb{E}[|X|^k] < \infty$.
+\end{proof}
+
+\subsection{Independence and Linear Combinations}
+
+\begin{definition}{Independence of Two Random Variables}{}
+Two random variables $X$ and $Y$ on $(\Omega, \mathcal{A}, \mathbb{P})$ are \textbf{independent} if for all $B_X, B_Y \in \mathcal{B}(\mathbb{R})$:
+\[ \mathbb{P}(X \in B_X,\, Y \in B_Y) = \mathbb{P}(X \in B_X)\,\mathbb{P}(Y \in B_Y). \]
+Equivalently:
+\begin{itemize}
+    \item $\mathbb{P}(X \le x,\, Y \le y) = F_X(x) F_Y(y)$ for all $x, y \in \mathbb{R}$;
+    \item $\mathbb{E}[g(X)h(Y)] = \mathbb{E}[g(X)]\,\mathbb{E}[h(Y)]$ for all Borel/measurable functions $g, h : \mathbb{R} \to \mathbb{R}$ such that $\mathbb{E}[|g(X)|] < \infty$ and $\mathbb{E}[|h(Y)|] < \infty$ (and $g(X)h(Y)$ is integrable).
+\end{itemize}
+\end{definition}
+
+\begin{definition}{Covariance and Correlation}{}
+Let $X$ and $Y$ be random variables on $(\Omega, \mathcal{A}, \mathbb{P})$ with $\mathbb{E}[X^2 + Y^2] < \infty$. Their \textbf{covariance} is:
+\[ \mathrm{cov}(X,Y) = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y] = \mathbb{E}\!\left[(X - \mathbb{E}[X])(Y - \mathbb{E}[Y])\right]. \]
+If $\mathrm{var}(X) > 0$ and $\mathrm{var}(Y) > 0$, their \textbf{linear correlation} is:
+\[ \mathrm{cor}(X,Y) = \frac{\mathrm{cov}(X,Y)}{\sqrt{\mathrm{var}(X)\,\mathrm{var}(Y)}} \in [-1, 1]. \]
+\end{definition}
+
+\begin{proposition}{Independence vs. Zero Covariance}{}
+If $X$ and $Y$ are independent and $\mathbb{E}[X^2 + Y^2] < \infty$, then $\mathrm{cov}(X,Y) = 0$ (and $\mathrm{cor}(X,Y) = 0$ when variances are positive). The converse is \emph{not} true in general: $\mathrm{cov}(X,Y) = 0$ does not imply independence.
+\end{proposition}
+
+\begin{definition}{Mutual Independence of a Family of Random Variables}{}
+A family $(X_i)_{i \in I}$ ($I \subset \mathbb{N}$) of random variables on $(\Omega, \mathcal{A}, \mathbb{P})$ is \textbf{mutually independent} if for every integer $k \ge 1$, every choice of indices $i_1 < i_2 < \dots < i_k$ in $I$, and all Borel sets $B_1, \dots, B_k \in \mathcal{B}(\mathbb{R})$:
+\[ \mathbb{P}\!\left(\bigcap_{j=1}^k \{X_{i_j} \in B_j\}\right) = \prod_{j=1}^k \mathbb{P}(X_{i_j} \in B_j). \]
+Equivalently:
+\begin{itemize}
+    \item $\mathbb{P}\!\left(\bigcap_{j=1}^k \{X_{i_j} \le x_j\}\right) = \prod_{j=1}^k F_{X_{i_j}}(x_j)$ for all $x_1, \dots, x_k \in \mathbb{R}$;
+    \item For all measurable functions $g_j : \mathbb{R} \to \mathbb{R}$ with $\mathbb{E}[|g_j(X_{i_j})|] < \infty$ (and integrable product), $\mathbb{E}\!\left[\prod_{j=1}^k g_j(X_{i_j})\right] = \prod_{j=1}^k \mathbb{E}[g_j(X_{i_j})]$;
+    \item For all $u = (u_1, \dots, u_k) \in \mathbb{R}^k$, $\mathbb{E}\!\left[\exp\!\left(i \sum_{j=1}^k u_j X_{i_j}\right)\right] = \prod_{j=1}^k \phi_{X_{i_j}}(u_j)$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}{Expectation and Variance of Linear Combinations}{}
+Let $X_1, \dots, X_n$ be random variables on $(\Omega, \mathcal{A}, \mathbb{P})$ and let $(\alpha_j)_{0 \le j \le n} \in \mathbb{R}^{n+1}$.
+\begin{enumerate}
+    \item If $\mathbb{E}[|X_j|] < \infty$ for $j = 1, \dots, n$, then:
+    \[ \mathbb{E}\!\left[\alpha_0 + \sum_{j=1}^n \alpha_j X_j\right] = \alpha_0 + \sum_{j=1}^n \alpha_j \mathbb{E}[X_j]. \]
+    \item If $\mathbb{E}[X_j^2] < \infty$ for $j = 1, \dots, n$, then:
+    \[ \mathrm{var}\!\left(\alpha_0 + \sum_{j=1}^n \alpha_j X_j\right) = \sum_{j=1}^n \alpha_j^2\,\mathrm{var}(X_j) + 2 \sum_{1 \le j < j' \le n} \alpha_j \alpha_{j'}\,\mathrm{cov}(X_j, X_{j'}). \]
+    In particular, if $X_1, \dots, X_n$ are pairwise uncorrelated (and in particular if they are independent), then $\mathrm{var}\!\left(\sum_{j=1}^n X_j\right) = \sum_{j=1}^n \mathrm{var}(X_j)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof]
+(1) Follows directly from linearity of expectation.
+
+(2) Let $S = \alpha_0 + \sum_{j=1}^n \alpha_j X_j$. Then $\mathbb{E}[S] = \alpha_0 + \sum_{j=1}^n \alpha_j \mathbb{E}[X_j]$, so:
+\begin{align*}
+    \mathrm{var}(S) &= \mathbb{E}\!\left[\left(\sum_{j=1}^n \alpha_j (X_j - \mathbb{E}[X_j])\right)^2\right] \\
+    &= \sum_{j=1}^n \alpha_j^2\,\mathbb{E}\!\left[(X_j - \mathbb{E}[X_j])^2\right] + 2 \sum_{1 \le j < j' \le n} \alpha_j \alpha_{j'}\,\mathbb{E}\!\left[(X_j - \mathbb{E}[X_j])(X_{j'} - \mathbb{E}[X_{j'}])\right] \\
+    &= \sum_{j=1}^n \alpha_j^2\,\mathrm{var}(X_j) + 2 \sum_{1 \le j < j' \le n} \alpha_j \alpha_{j'}\,\mathrm{cov}(X_j, X_{j'}).
+\end{align*}
+When the $X_j$ are pairwise uncorrelated, $\mathrm{cov}(X_j, X_{j'}) = 0$ for $j \neq j'$, giving $\mathrm{var}\!\left(\sum_{j=1}^n X_j\right) = \sum_{j=1}^n \mathrm{var}(X_j)$.
+\end{proof}
+
+\subsection{Summary of Usual Probability Distributions}
+
+\begin{proposition}{Standard Discrete Distributions}{}
+\begin{itemize}
+    \item \textbf{Bernoulli $\mathcal{B}(p)$} ($p \in [0,1]$, support $\{0,1\}$): $\mathbb{P}(X = 1) = p = 1 - \mathbb{P}(X = 0)$, $\mathbb{E}[X] = p$, $\mathrm{var}(X) = p(1-p)$.
+    \item \textbf{Binomial $\mathcal{B}(n,p)$} ($n \in \mathbb{N}^*$, $p \in [0,1]$, support $\{0,1,\dots,n\}$): sum of $n$ independent $\mathcal{B}(p)$ random variables; $\mathbb{P}(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$ for $0 \le k \le n$, $\mathbb{E}[X] = np$, $\mathrm{var}(X) = np(1-p)$.
+    \item \textbf{Poisson $\mathcal{P}(\theta)$} ($\theta > 0$, support $\mathbb{N}$): $\mathbb{P}(X = k) = e^{-\theta}\frac{\theta^k}{k!}$ for $k \in \mathbb{N}$, $\mathbb{E}[X] = \theta$, $\mathrm{var}(X) = \theta$.
+\end{itemize}
+\end{proposition}
+
+\begin{proposition}{Standard Continuous Distributions}{}
+\begin{itemize}
+    \item \textbf{Uniform $\mathcal{U}([a,b])$} ($a < b$, support $[a,b]$): $f_X(x) = \frac{1}{b-a}\mathbbm{1}_{[a,b]}(x)$, $\mathbb{E}[X] = \frac{a+b}{2}$, $\mathrm{var}(X) = \frac{(b-a)^2}{12}$.
+    \item \textbf{Exponential $\mathcal{E}(\lambda)$} ($\lambda > 0$, support $[0,\infty)$): $f_X(x) = \lambda e^{-\lambda x}\mathbbm{1}_{[0,\infty)}(x)$, $\mathbb{E}[X] = \frac{1}{\lambda}$, $\mathrm{var}(X) = \frac{1}{\lambda^2}$.
+    \item \textbf{Standard Gaussian $\mathcal{N}(0,1)$} (support $\mathbb{R}$): $f_Z(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$, $\mathbb{E}[Z] = 0$, $\mathrm{var}(Z) = 1$.
+    \item \textbf{General Gaussian $\mathcal{N}(m,\sigma^2)$} ($m \in \mathbb{R}$, $\sigma > 0$, support $\mathbb{R}$): if $Z \sim \mathcal{N}(0,1)$, then $X = m + \sigma Z \sim \mathcal{N}(m,\sigma^2)$ has density $f_X(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-m)^2}{2\sigma^2}\right)$, $\mathbb{E}[X] = m$, $\mathrm{var}(X) = \sigma^2$.
+\end{itemize}
+\end{proposition}
+
+\subsection{Modes of Convergence and Limit Theorems}
+
+\begin{definition}{Convergence in Probability and Convergence in Distribution}{}
+Let $(X_n)_{n \in \mathbb{N}}$ be a sequence of random variables on $(\Omega, \mathcal{A}, \mathbb{P})$.
+\begin{itemize}
+    \item \textbf{Convergence in probability:} $(X_n)$ converges in probability to a random variable $Z$ (written $X_n \xrightarrow[n\to\infty]{\mathcal{P}} Z$) if:
+    \[ \forall \varepsilon > 0, \quad \lim_{n\to\infty} \mathbb{P}(|X_n - Z| \ge \varepsilon) = 0. \]
+    \item \textbf{Convergence in distribution:} $(X_n)$ converges in distribution to a law $\mathcal{L}$ (written $X_n \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{L}$) if for every continuity point $x \in \mathbb{R}$ of the cumulative distribution function $F_{\mathcal{L}}$:
+    \[ \lim_{n\to\infty} F_{X_n}(x) = F_{\mathcal{L}}(x). \]
+    Equivalently, $\lim_{n\to\infty} \phi_{X_n}(u) = \phi_{\mathcal{L}}(u)$ for all $u \in \mathbb{R}$ (Lévy's continuity theorem).
+\end{itemize}
+\end{definition}
+
+\begin{theorem}{Markov and Bienaymé--Tchebychev Inequalities}{}
+Let $X$ be a random variable on $(\Omega, \mathcal{A}, \mathbb{P})$ and $\varepsilon > 0$.
+\begin{itemize}
+    \item \textbf{Markov's inequality:} If $X \ge 0$ and $\mathbb{E}[X] < \infty$, then $\mathbb{P}(X \ge \varepsilon) \le \frac{\mathbb{E}[X]}{\varepsilon}$.
+    \item \textbf{Bienaymé--Tchebychev inequality:} If $\mathbb{E}[X^2] < \infty$, then $\mathbb{P}(|X - \mathbb{E}[X]| \ge \varepsilon) \le \frac{\mathrm{var}(X)}{\varepsilon^2}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof]
+For Markov's inequality, set $Y = X \mathbbm{1}_{\{X \ge \varepsilon\}}$. Since $X \ge 0$, we have $0 \le Y \le X$, so $\mathbb{E}[Y] \le \mathbb{E}[X]$. Also $Y \ge \varepsilon \mathbbm{1}_{\{X \ge \varepsilon\}}$, so taking expectations gives $\varepsilon\,\mathbb{P}(X \ge \varepsilon) \le \mathbb{E}[Y] \le \mathbb{E}[X]$.
+
+For Bienaymé--Tchebychev, apply Markov's inequality to the non-negative random variable $X' = (X - \mathbb{E}[X])^2$ with threshold $\varepsilon' = \varepsilon^2$:
+\[ \mathbb{P}(|X - \mathbb{E}[X]| \ge \varepsilon) = \mathbb{P}\!\left((X - \mathbb{E}[X])^2 \ge \varepsilon^2\right) \le \frac{\mathbb{E}[(X - \mathbb{E}[X])^2]}{\varepsilon^2} = \frac{\mathrm{var}(X)}{\varepsilon^2}. \qedhere \]
+\end{proof}
+
+\begin{theorem}{Weak Law of Large Numbers (WLLN)}{}
+Let $(X_n)_{n \in \mathbb{N}}$ be a sequence of i.i.d.\ random variables on $(\Omega, \mathcal{A}, \mathbb{P})$ such that $\mathbb{E}[X_0^2] < \infty$, and set $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$. Then:
+\[ \bar{X}_n \xrightarrow[n\to\infty]{\mathcal{P}} \mathbb{E}[X_0]. \]
+(More generally, the WLLN holds under the weaker integrability condition $\mathbb{E}[|X_0|] < \infty$.)
+\end{theorem}
+
+\begin{proof}[Proof]
+Since $(X_i)$ are i.i.d.\ with finite second moment, $\mathbb{E}[\bar{X}_n] = \mathbb{E}[X_0]$ and $\mathrm{var}(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n \mathrm{var}(X_i) = \frac{\mathrm{var}(X_0)}{n}$. By the Bienaymé--Tchebychev inequality, for any $\varepsilon > 0$:
+\[ \mathbb{P}(|\bar{X}_n - \mathbb{E}[X_0]| \ge \varepsilon) \le \frac{\mathrm{var}(\bar{X}_n)}{\varepsilon^2} = \frac{\mathrm{var}(X_0)}{n \varepsilon^2} \xrightarrow{n\to\infty} 0. \]
+\end{proof}
+
+\begin{theorem}{Central Limit Theorem (CLT)}{}
+Let $(X_n)_{n \in \mathbb{N}}$ be a sequence of i.i.d.\ random variables on $(\Omega, \mathcal{A}, \mathbb{P})$ with $\mathbb{E}[X_0^2] < \infty$ and $\mathrm{var}(X_0) > 0$. Then:
+\[ \sqrt{n}\,\frac{\bar{X}_n - \mathbb{E}[X_0]}{\sqrt{\mathrm{var}(X_0)}} \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}(0, 1). \]
+Heuristically, for large $n$, $\bar{X}_n \approx \mathcal{N}\!\left(\mathbb{E}[X_0], \frac{\mathrm{var}(X_0)}{n}\right)$.
+\end{theorem}
+
+\begin{theorem}{Slutsky's Theorem}{}
+Let $(X_n)_{n \in \mathbb{N}}$ and $(Y_n)_{n \in \mathbb{N}}$ be sequences of random variables on $(\Omega, \mathcal{A}, \mathbb{P})$ such that $X_n \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{L}$ and $Y_n \xrightarrow[n\to\infty]{\mathcal{P}} c$ for some constant $c \in \mathbb{R}$. Then:
+\[ X_n + Y_n \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{L} + c \quad \text{and} \quad Y_n X_n \xrightarrow[n\to\infty]{\mathcal{L}} c\,\mathcal{L}. \]
+\end{theorem}
+
+\begin{theorem}{Self-Normalized CLT (Empirical Variance)}{}
+Let $(X_n)_{n \in \mathbb{N}}$ be i.i.d.\ random variables with $\mathbb{E}[X_0^2] < \infty$ and $\mathrm{var}(X_0) > 0$, and define $\hat{\sigma}_n^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)^2$. Then:
+\[ \sqrt{n}\,\frac{\bar{X}_n - \mathbb{E}[X_0]}{\hat{\sigma}_n} \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}(0, 1). \]
+\end{theorem}
+
+\begin{proof}[Proof]
+Let $m = \mathbb{E}[X_0]$. Expanding $(X_i - \bar{X}_n)^2 = ((X_i - m) - (\bar{X}_n - m))^2$ and averaging over $i = 1, \dots, n$ gives:
+\[ \hat{\sigma}_n^2 = \frac{1}{n}\sum_{i=1}^n (X_i - m)^2 - (\bar{X}_n - m)^2. \]
+By the WLLN, $\frac{1}{n}\sum_{i=1}^n (X_i - m)^2 \xrightarrow{\mathcal{P}} \mathbb{E}[(X_0 - m)^2] = \mathrm{var}(X_0)$ and $\bar{X}_n \xrightarrow{\mathcal{P}} m$, so $\hat{\sigma}_n^2 \xrightarrow{\mathcal{P}} \mathrm{var}(X_0) > 0$, hence $\frac{\sqrt{\mathrm{var}(X_0)}}{\hat{\sigma}_n} \xrightarrow{\mathcal{P}} 1$. Writing:
+\[ \sqrt{n}\,\frac{\bar{X}_n - m}{\hat{\sigma}_n} = \left(\sqrt{n}\,\frac{\bar{X}_n - m}{\sqrt{\mathrm{var}(X_0)}}\right) \cdot \frac{\sqrt{\mathrm{var}(X_0)}}{\hat{\sigma}_n}, \]
+the result follows from the classical CLT and Slutsky's theorem.
+\end{proof}
+
+\begin{theorem}{Delta Method}{}
+Let $(X_n)_{n \in \mathbb{N}}$ be a sequence of i.i.d.\ random variables with $\mathbb{E}[X_0^2] < \infty$ and $\mathrm{var}(X_0) > 0$. Let $g : \mathbb{R} \to \mathbb{R}$ be of class $\mathcal{C}^1$ on a neighborhood of $m = \mathbb{E}[X_0]$ with $g'(m) \neq 0$. Then:
+\[ \sqrt{n}\big(g(\bar{X}_n) - g(m)\big) \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}\!\left(0,\, \big(g'(m)\big)^2\,\mathrm{var}(X_0)\right). \]
+\end{theorem}
+
+\begin{proof}[Proof]
+By the mean value theorem (Lagrange remainder form), for each $n$ there exists a random variable $\Lambda_n \in [0,1]$ such that $\xi_n := \Lambda_n \bar{X}_n + (1 - \Lambda_n) m$ lies between $\bar{X}_n$ and $m$ and satisfies:
+\[ g(\bar{X}_n) - g(m) = g'(\xi_n)(\bar{X}_n - m). \]
+Since $\bar{X}_n \xrightarrow{\mathcal{P}} m$ by the WLLN and $\Lambda_n \in [0,1]$, we have $|\xi_n - m| \le |\bar{X}_n - m| \xrightarrow{\mathcal{P}} 0$, so $\xi_n \xrightarrow{\mathcal{P}} m$. By continuity of $g'$, $g'(\xi_n) \xrightarrow{\mathcal{P}} g'(m)$. Multiplying by $\sqrt{n}$:
+\[ \sqrt{n}\big(g(\bar{X}_n) - g(m)\big) = g'(\xi_n)\,\sqrt{n}(\bar{X}_n - m). \]
+Since $\sqrt{n}(\bar{X}_n - m) \xrightarrow{\mathcal{L}} \mathcal{N}(0, \mathrm{var}(X_0))$ by the CLT, Slutsky's theorem yields convergence in distribution to $g'(m)\,\mathcal{N}(0, \mathrm{var}(X_0)) = \mathcal{N}\!\left(0, (g'(m))^2\,\mathrm{var}(X_0)\right)$.
+\end{proof}
+
+\begin{example}{Delta Method for the Exponential Rate}{}
+Suppose $X_i \stackrel{\text{i.i.d.}}{\sim} \mathcal{E}(\lambda)$ with $\lambda > 0$, so $m = \mathbb{E}[X_0] = \lambda^{-1}$ and $\mathrm{var}(X_0) = \lambda^{-2}$. By the CLT:
+\[ \sqrt{n}(\bar{X}_n - \lambda^{-1}) \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}(0, \lambda^{-2}). \]
+Applying the delta method with $g(x) = x^{-1}$ (which is $\mathcal{C}^1$ near $\lambda^{-1} > 0$, with $g'(\lambda^{-1}) = -\lambda^2$):
+\[ \sqrt{n}\!\left((\bar{X}_n)^{-1} - \lambda\right) \xrightarrow[n\to\infty]{\mathcal{L}} \mathcal{N}\!\left(0, (-\lambda^2)^2 \lambda^{-2}\right) = \mathcal{N}(0, \lambda^2). \]
+\end{example}
+
 \end{document}
