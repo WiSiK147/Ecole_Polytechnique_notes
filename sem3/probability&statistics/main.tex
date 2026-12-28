@@ -1216,6 +1216,135 @@ This is a telescoping sum. The negative part of the $j$-th term exactly cancels 
 Noting that $\binom{n}{k}k = \frac{n!}{(k-1)!(n-k)!} = \frac{\Gamma(n+1)}{\Gamma(k)\Gamma(n-k+1)} = \frac{1}{\beta(k, n-k+1)}$, we see this is exactly the density of a $\text{Beta}(k, n-k+1)$ distribution.
 \end{proof}
 
+% ============================================================
+%  LECTURE 6 (Not covered in class — added for completeness)
+% ============================================================
+
+\section{Lecture 6 (Not covered in class; added for completeness)} 
+
+\subsection{Modes of Convergence of Random Variables} 
+
+\begin{definition}{Quadratic Convergence ($L^2$ Convergence)}{} 
+Let $(X_n)_{n \ge 1}$ and $X$ be real random variables defined on the same probability space $(\Omega, \mathcal{A}, \mathbb{P})$. We say that $X_n$ \textbf{converges quadratically} to $X$ if:
+\begin{enumerate}
+    \item $\mathbb{E}[X_n^2] < +\infty$ for all $n \ge 1$, and $\mathbb{E}[X^2] < +\infty$;
+    \item $\lim_{n \to +\infty} \mathbb{E}\!\left[|X_n - X|^2\right] = 0$, i.e., $\lim_{n \to +\infty} \|X_n - X\|_{L^2}^2 = 0$. 
+\end{enumerate}
+\end{definition}
+
+\begin{example}{Truncation in $L^4$}{} 
+Let $X$ be a real random variable with $\mathbb{E}[|X|^4] < +\infty$, and define $X_n := X \mathbbm{1}_{\{|X| \le n\}}$ for $n \ge 1$. Since $|X_n| \le |X|$, monotonicity gives $\mathbb{E}[X_n^2] \le \mathbb{E}[X^2] < +\infty$ (as $L^4 \subset L^2$). Moreover, $|X_n - X|^2 = |X|^2 \mathbbm{1}_{\{|X| > n\}}$, so by Cauchy--Schwarz:
+\[
+\mathbb{E}\!\left[|X_n - X|^2\right]
+= \mathbb{E}\!\left[|X|^2 \mathbbm{1}_{\{|X| > n\}}\right]
+\le \sqrt{\mathbb{E}[|X|^4]\,\mathbb{P}(|X| > n)}.
+\]
+Since $\{|X| > n\}$ is a decreasing sequence with empty intersection (as $X$ is real-valued), continuity from above gives $\mathbb{P}(|X| > n) \to 0$, hence $\mathbb{E}[|X_n - X|^2] \to 0$. 
+\end{example}
+
+\begin{definition}{Convergence in Mean ($L^1$ Convergence)}{} 
+Let $(X_n)_{n \ge 1}$ and $X$ be real random variables on $(\Omega, \mathcal{A}, \mathbb{P})$. We say that $X_n$ \textbf{converges in mean} to $X$ if:
+\begin{enumerate}
+    \item $\mathbb{E}[|X_n|] < +\infty$ for all $n \ge 1$, and $\mathbb{E}[|X|] < +\infty$;
+    \item $\lim_{n \to +\infty} \mathbb{E}[|X_n - X|] = 0$. 
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}{Quadratic Convergence Implies Convergence in Mean}{} 
+If $(X_n)_{n \ge 1}$ converges quadratically to $X$, then $(X_n)_{n \ge 1}$ converges in mean to $X$. 
+\end{proposition}
+
+\begin{proof}[Proof] 
+Because $L^2 \subset L^1$, all $X_n$ and $X$ are integrable. By Cauchy--Schwarz (or Jensen's inequality applied to $t \mapsto t^2$),
+\[
+\mathbb{E}[|X_n - X|] \le \sqrt{\mathbb{E}\!\left[|X_n - X|^2\right]} \xrightarrow{n \to +\infty} 0.
+\]
+\end{proof}
+
+\begin{definition}{Convergence in Probability}{} 
+Let $(X_n)_{n \ge 1}$ and $X$ be random variables on $(\Omega, \mathcal{A}, \mathbb{P})$. We say that $X_n$ \textbf{converges in probability} to $X$ if for every $\varepsilon > 0$:
+\[
+\lim_{n \to +\infty} \mathbb{P}(|X_n - X| \ge \varepsilon) = 0.
+\] 
+\end{definition}
+
+\begin{proposition}{Convergence in Mean Implies Convergence in Probability}{} 
+If $(X_n)_{n \ge 1}$ converges in mean to $X$, then $(X_n)_{n \ge 1}$ converges in probability to $X$. 
+\end{proposition}
+
+\begin{proof}[Proof] 
+By Markov's inequality applied to $|X_n - X| \ge 0$, for every $\varepsilon > 0$,
+\[
+\mathbb{P}(|X_n - X| \ge \varepsilon) \le \frac{\mathbb{E}[|X_n - X|]}{\varepsilon} \xrightarrow{n \to +\infty} 0.
+\]
+\end{proof}
+
+\begin{example}{Convergence in Probability Without Convergence in Mean}{} 
+Let $X$ be a discrete random variable with $\mathbb{P}(X = k) = \frac{6}{\pi^2 k^2}$ for $k \in \mathbb{N}^*$, so $\mathbb{E}[|X|] = \frac{6}{\pi^2}\sum_{k \ge 1} \frac{1}{k} = +\infty$. Let $(\alpha_n)_{n \ge 1}$ be a non-negative sequence with $\alpha_n \to 1$ and $\alpha_n \neq 1$, and set $X_n = \alpha_n X$. Then $\mathbb{E}[|X_n|] = \alpha_n \mathbb{E}[|X|] = +\infty$, so $(X_n)$ cannot converge in mean to $X$. Yet for any $\varepsilon > 0$,
+\[
+\mathbb{P}(|X_n - X| \ge \varepsilon) = \mathbb{P}\!\left(|X| \ge \frac{\varepsilon}{|\alpha_n - 1|}\right) \xrightarrow{n \to +\infty} 0,
+\]
+since $\frac{\varepsilon}{|\alpha_n - 1|} \to +\infty$, so $X_n \xrightarrow{\mathcal{P}} X$. 
+\end{example}
+
+\begin{definition}{Almost-Sure Convergence}{} 
+Let $(X_n)_{n \ge 1}$ and $X$ be random variables on $(\Omega, \mathcal{A}, \mathbb{P})$. We say that $X_n$ \textbf{converges almost surely} to $X$ if:
+\[
+\mathbb{P}\!\left(\left\{\omega \in \Omega : \lim_{n \to +\infty} X_n(\omega) = X(\omega)\right\}\right) = 1.
+\] 
+\end{definition}
+
+\begin{proposition}{Almost-Sure Convergence Implies Convergence in Probability}{} 
+If $(X_n)_{n \ge 1}$ converges almost surely to $X$, then $(X_n)_{n \ge 1}$ converges in probability to $X$. 
+\end{proposition}
+
+\begin{proof}[Proof] 
+Let $A = \{\omega \in \Omega : \lim_{n \to +\infty} X_n(\omega) = X(\omega)\}$, so $\mathbb{P}(A^c) = 0$. Fix $\varepsilon > 0$ and define $B_k := \bigcup_{n \ge k} \{|X_n - X| \ge \varepsilon\}$. Then $(B_k)_{k \ge 1}$ is non-increasing and $\bigcap_{k \ge 1} B_k \subseteq A^c$ (if $\omega \notin A^c$, then $|X_n(\omega) - X(\omega)| < \varepsilon$ for all sufficiently large $n$). By continuity from above,
+\[
+\lim_{k \to +\infty} \mathbb{P}(B_k) = \mathbb{P}\!\left(\bigcap_{k \ge 1} B_k\right) \le \mathbb{P}(A^c) = 0.
+\]
+Since $\{|X_k - X| \ge \varepsilon\} \subseteq B_k$, we conclude $\mathbb{P}(|X_k - X| \ge \varepsilon) \to 0$.
+\end{proof}
+
+\subsection{Laws of Large Numbers}
+
+\begin{theorem}{Weak Law of Large Numbers (Quadratic Version)}{} 
+Let $(X_n)_{n \ge 1}$ be a sequence of i.i.d.\ random variables with $\mathbb{E}[X_1^2] < +\infty$ (corrected from the slide typo ``$(X_1) < +\infty$''), and set $\bar{X}_n := \frac{1}{n}\sum_{i=1}^n X_i$. Then $(\bar{X}_n)_{n \ge 1}$ converges to $\mathbb{E}[X_1]$ quadratically (and hence in probability). 
+\end{theorem}
+
+\begin{proof}[Proof] 
+We have $\mathbb{E}[\bar{X}_n] = \mathbb{E}[X_1]$ and, by independence,
+\[
+\mathbb{E}\!\left[(\bar{X}_n - \mathbb{E}[X_1])^2\right] = \mathrm{var}(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n \mathrm{var}(X_i) = \frac{\mathrm{var}(X_1)}{n} \xrightarrow{n \to +\infty} 0.
+\]
+\end{proof}
+
+\begin{corollary}{Uncorrelated Weak Law of Large Numbers}{} 
+The quadratic/weak law of large numbers above remains true if independence of $(X_n)_{n \ge 1}$ is replaced by pairwise uncorrelatedness (with identical mean and bounded/equal variance $\sigma^2 < +\infty$). 
+\end{corollary}
+
+\begin{proof}[Proof] 
+For pairwise uncorrelated variables with common mean $m$ and variance $\sigma^2$, $\mathrm{var}\!\left(\sum_{i=1}^n X_i\right) = \sum_{i=1}^n \mathrm{var}(X_i) = n\sigma^2$, so $\mathbb{E}[(\bar{X}_n - m)^2] = \sigma^2/n \to 0$.
+\end{proof}
+
+\begin{theorem}{Strong Law of Large Numbers}{} 
+Let $(X_n)_{n \ge 1}$ be a sequence of i.i.d.\ random variables with $\mathbb{E}[X_1^4] < +\infty$, and set $\bar{X}_n := \frac{1}{n}\sum_{i=1}^n X_i$. Then $\bar{X}_n \to \mathbb{E}[X_1]$ almost surely as $n \to +\infty$. (The moment assumption can be relaxed to $\mathbb{E}[|X_1|] < +\infty$.) 
+\end{theorem}
+
+\begin{example}{Coin Tossing}{} 
+If $(Y_n)_{n \ge 1}$ are i.i.d.\ $\mathrm{Be}(1/2)$ and $X_n = \mathbbm{1}_{\{Y_n = 1\}}$, then $\bar{X}_n \xrightarrow{\text{a.s.}} \mathbb{E}[X_1] = \frac{1}{2}$. 
+\end{example}
+
+\subsection{Application: Monte Carlo Integration}
+
+\begin{remark}{Deterministic Cubature vs.\ Monte Carlo}{}
+To approximate $I = \int_{[0,1]^d} f(x)\,dx$ for a Lipschitz function $f : [0,1]^d \to \mathbb{R}$:
+\begin{itemize}
+    \item \textbf{Deterministic grid cubature} on $\Pi^N = \{0, 1/N, \dots, 1\}^d$ gives $I_N = \frac{1}{N^d}\sum_{x \in \Pi^N} f(x)$ with error $O(1/N)$ (for a fixed-step grid) at cost $O(N^d)$, suffering from the curse of dimensionality.
+    \item \textbf{Monte Carlo method:} Draw i.i.d.\ $X_1, \dots, X_N \sim \mathcal{U}([0,1]^d)$ and set $I_N^{\mathrm{MC}} := \frac{1}{N}\sum_{i=1}^N f(X_i)$. By the strong law of large numbers, $I_N^{\mathrm{MC}} \xrightarrow{\text{a.s.}} \mathbb{E}[f(U)] = I$, with $\mathrm{var}(I_N^{\mathrm{MC}}) = \frac{\mathrm{var}(f(U))}{N} = O(1/N)$ and computational cost $O(N)$ independent of $d$.
+\end{itemize}
+\end{remark}
+
 \newpage
 
 % ============================================================
